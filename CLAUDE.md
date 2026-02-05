@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Beerock is a credibility site for Brock Busby's fractional product leadership practice. It supports warm leads — visitors arrive after a conversation and are validating their gut feeling, not discovering Beerock for the first time. The target audience is Series A-D founders/executives who need product leadership without full-time overhead.
 
-**Live URL**: https://beerock.vercel.app
+**Live URL**: https://beerock.com
 **GitHub**: https://github.com/beerock/beerock
 
 ## Design Principles
