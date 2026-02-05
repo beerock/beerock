@@ -2,11 +2,12 @@
 
 ## MVP Launch
 
-### DNS Switch
+### DNS Migration
 **Status:** Pending | **Priority:** High
 
-Two steps once DNS is configured:
-1. Point beerock.com DNS to Vercel (done in domain registrar + Vercel dashboard)
-2. After DNS is live, update all `beerock.vercel.app` URLs back to `beerock.com`:
-   - OG meta URLs in `index.html` (og:url, og:image, twitter:image)
-   - Live URL in CLAUDE.md
+Point `beerock.com` → Vercel, move Beerock Studios → `studios.beerock.com`, update FTW.in redirect. See [DNS-MIGRATION.md](DNS-MIGRATION.md) for full step-by-step plan.
+
+### Squarespace Rebuild
+**Status:** Future | **Priority:** Medium
+
+Scrape Beerock Studios from Squarespace (content, images, assets), rebuild as a static HTML/CSS site, and host on Vercel under `studios.beerock.com`. Goal: stop paying for Squarespace.
