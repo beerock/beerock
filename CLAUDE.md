@@ -42,11 +42,14 @@ Always use existing CSS custom properties for colors and spacing rather than har
 
 Hosted on Vercel with automatic deploys from `main` branch on GitHub. No build command needed — Vercel serves static files directly. DNS for beerock.com still needs to be pointed to Vercel.
 
-## Still Needed
+## Backlog
 
-- `images/og-image.jpg` — 1200x630 social sharing image (LinkedIn/Twitter previews)
-- `images/apple-touch-icon.png` — 180x180 PNG for iOS home screen
-- `favicon.ico` — 32x32 ICO for older browsers
+### MVP Launch: DNS Switch
+**Status:** Pending | **Priority:** High
+
+Point beerock.com to Vercel and update all `beerock.vercel.app` references to `beerock.com`:
+- OG meta URLs in `index.html` (og:url, og:image, twitter:image)
+- Live URL in this file
 
 ## External Integrations
 
