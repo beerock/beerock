@@ -42,15 +42,6 @@ Always use existing CSS custom properties for colors and spacing rather than har
 
 Hosted on Vercel with automatic deploys from `main` branch on GitHub. No build command needed — Vercel serves static files directly. DNS for beerock.com still needs to be pointed to Vercel.
 
-## Backlog
-
-### MVP Launch: DNS Switch
-**Status:** Pending | **Priority:** High
-
-Point beerock.com to Vercel and update all `beerock.vercel.app` references to `beerock.com`:
-- OG meta URLs in `index.html` (og:url, og:image, twitter:image)
-- Live URL in this file
-
 ## External Integrations
 
 - **Calendly**: CTA buttons link to `https://calendly.com/brockbusby/30min`
@@ -75,6 +66,7 @@ Point beerock.com to Vercel and update all `beerock.vercel.app` references to `b
 
 ## Always Do
 
+- Track backlog items in [BACKLOG.md](BACKLOG.md) — never in CLAUDE.md
 - Use CSS custom properties (`--bg`, `--text`, `--accent`, `--muted`) for all colors
 - Test changes at desktop (1024px+), tablet (768px), and mobile (<768px)
 - Use `clamp()` for new font sizes to maintain fluid typography
