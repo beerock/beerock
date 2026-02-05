@@ -4,9 +4,9 @@ Migrate `beerock.com` to the new credibility site (Vercel) and move Beerock Stud
 
 ## Pre-Migration
 
-- [ ] Add `beerock.com` as a domain in Vercel dashboard (www already configured)
-- [ ] Add `studios.beerock.com` as a custom domain in Squarespace dashboard
-- [ ] Note the CNAME target Squarespace provides (typically `ext-cust.squarespace.com`)
+- [x] Add `beerock.com` as a domain in Vercel dashboard (www already configured)
+- [x] Add `studios.beerock.com` as a custom domain in Squarespace dashboard
+- [x] Note the CNAME target Squarespace provides (`ext-cust.squarespace.com`)
 
 ## Cloudflare DNS Changes
 
@@ -21,16 +21,16 @@ Migrate `beerock.com` to the new credibility site (Vercel) and move Beerock Stud
 
 ## Post-Migration Verification
 
-- [ ] `beerock.com` loads the new credibility site with SSL
+- [x] `beerock.com` loads the new credibility site with SSL
 - [x] `www.beerock.com` redirects to `beerock.com`
-- [ ] `studios.beerock.com` loads Beerock Studios with SSL
+- [x] `studios.beerock.com` loads Beerock Studios with SSL
 - [ ] `FTW.in` redirects to `studios.beerock.com`
-- [ ] Calendly CTA still works on `beerock.com`
+- [x] Calendly CTA still works on `beerock.com`
 
 ## Post-DNS Code Updates
 
-- [ ] Update OG meta URLs in `index.html` (`beerock.vercel.app` → `beerock.com`)
-- [ ] Update Live URL in `CLAUDE.md`
+- [x] Update OG meta URLs in `index.html` (`beerock.vercel.app` → `beerock.com`)
+- [x] Update Live URL in `CLAUDE.md`
 
 ## Cloudflare Note
 
