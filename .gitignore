@@ -4,9 +4,29 @@ node_modules/
 # OS files
 .DS_Store
 Thumbs.db
+desktop.ini
 
 # Editor
 .vscode/
 .idea/
+.cursor/
+*.swp
+*.swo
+*~
 
+# Environment
+.env*.local
+.env
+
+# Logs
+*.log
+
+# Security
+*.pem
+
+# Vercel
 .vercel
+
+# Claude Code
+.claude
+tmpclaude*
