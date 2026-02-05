@@ -24,7 +24,7 @@ Migrate `beerock.com` to the new credibility site (Vercel) and move Beerock Stud
 - [x] `beerock.com` loads the new credibility site with SSL
 - [x] `www.beerock.com` redirects to `beerock.com`
 - [x] `studios.beerock.com` loads Beerock Studios with SSL
-- [ ] `FTW.in` redirects to `studios.beerock.com`
+- [x] `FTW.in` redirects to `studios.beerock.com`
 - [x] Calendly CTA still works on `beerock.com`
 
 ## Post-DNS Code Updates
