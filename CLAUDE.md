@@ -19,11 +19,12 @@ Beerock is a credibility site for Brock Busby's fractional product leadership pr
 
 ## Architecture
 
-Static HTML/CSS site with no build step, no transpilation, no bundling, and no package.json:
+Static HTML/CSS site with no build step or dependencies:
 
 - **index.html** — Single-page document with sections: nav, hero, client logos, "Where I Help", "Why Me" proof points, CTA, and footer
 - **styles.css** — All styling, including CSS custom properties design system, responsive breakpoints, and component styles
-- **favicon.svg** — SVG favicon
+- **Calendly**: CTA buttons link to `https://calendly.com/brockbusby/30min`
+- **Google Fonts**: Fraunces and Work Sans via preconnect + stylesheet link
 
 To develop, open `index.html` in a browser or use any static file server.
 
@@ -33,25 +34,12 @@ To develop, open `index.html` in a browser or use any static file server.
 - **Typography**: Fraunces (serif, display/headlines), Work Sans (sans-serif, body), loaded from Google Fonts
 - **Fluid sizing**: `clamp()` for responsive typography
 - **Layout**: Max-width 900px, CSS Grid for hero and proof-grid, Flexbox for nav and problem statements
-- **Responsive breakpoints**: 1024px (desktop), 768px (tablet/mobile transition)
+- **Breakpoints**: 1024px (desktop), 768px (tablet/mobile transition)
 - **Transitions**: Consistent 0.2s ease on interactive elements
-
-Always use existing CSS custom properties for colors and spacing rather than hardcoded values.
 
 ## Deployment
 
-Hosted on Vercel with automatic deploys from `main` branch on GitHub. No build command needed — Vercel serves static files directly. DNS for beerock.com still needs to be pointed to Vercel.
-
-## External Integrations
-
-- **Calendly**: CTA buttons link to `https://calendly.com/brockbusby/30min`
-- **Google Fonts**: Fraunces and Work Sans via preconnect + stylesheet link
-
-## Conventions
-
-- Semantic HTML5 elements (nav, main, section, footer)
-- External links use `target="_blank" rel="noopener"`
-- CSS follows a section-comment organization pattern matching the HTML structure
+Hosted on Vercel with automatic deploys from `main` branch on GitHub. No build command needed — Vercel serves static files directly.
 
 ## Git Branch Safety
 
