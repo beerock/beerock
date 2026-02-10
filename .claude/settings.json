@@ -1,0 +1,22 @@
+{
+  "enabledPlugins": {},
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/block-env-edits.js",
+            "statusMessage": "Checking for .env file edits"
+          },
+          {
+            "type": "command",
+            "command": "node .claude/hooks/block-lock-files.js",
+            "statusMessage": "Checking for lock file edits"
+          }
+        ]
+      }
+    ]
+  }
+}

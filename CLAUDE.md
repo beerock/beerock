@@ -28,6 +28,19 @@ Static HTML/CSS site with no build step or dependencies:
 
 To develop, open `index.html` in a browser or use any static file server.
 
+## Project Structure
+
+```
+index.html          → Single-page document (all content)
+styles.css          → All styling, design system, responsive breakpoints
+images/             → Headshot, OG image, apple touch icon
+favicon.svg         → SVG favicon
+favicon.ico         → ICO fallback
+BACKLOG.md          → Feature/task backlog (not in CLAUDE.md)
+DNS-MIGRATION.md    → DNS migration checklist (completed)
+.claude/            → Claude Code hooks and agents
+```
+
 ## Design System (styles.css)
 
 - **Colors**: Warm editorial palette as CSS variables (`--bg: #FAF9F7` warm cream, `--text: #2C2420` dark brown, `--accent: #B86B4A` terracotta, `--muted: #9A8B80` warm gray)
@@ -41,16 +54,25 @@ To develop, open `index.html` in a browser or use any static file server.
 
 Hosted on Vercel with automatic deploys from `main` branch on GitHub. No build command needed — Vercel serves static files directly.
 
-## Git Branch Safety
+## Git Worktree Safety
 
 **At the start of every session**, before making any file changes:
 
 1. Check current branch: `git branch --show-current`
-2. **If on `main`:** Stop and alert the user. Show available branches with `git branch -a` and suggest creating a feature branch based on the task.
+2. **If on `main`:** Stop and alert the user. Suggest creating a worktree or feature branch based on the task.
 3. **If on a feature branch:** Confirm with user — continue on current branch or switch?
 4. Once confirmed, proceed for the rest of the session without re-prompting.
 
-**Branch naming:** `feature/`, `fix/`, `docs/`, `refactor/`
+**Worktree paths:** `../beerock-worktrees/<branch-name>`
+
+See global `~/.claude/CLAUDE.md` for full worktree workflow conventions (creation, setup, cleanup).
+
+## Critical Gotchas
+
+- **No package.json**: This is not a Node project. No `npm install`, no build step.
+- **No JavaScript**: Adding JS breaks a core design principle. Only add if user explicitly requests it.
+- **CSS variables only**: Never use hardcoded hex colors — always reference `--bg`, `--text`, `--accent`, `--muted`.
+- **Vercel deploys from `main`**: Anything merged to `main` goes live immediately.
 
 ## Always Do
 
@@ -67,3 +89,12 @@ Hosted on Vercel with automatic deploys from `main` branch on GitHub. No build c
 - Add JavaScript unless explicitly requested (performance is a design principle)
 - Use inline styles — all styling goes in `styles.css`
 - Add framework dependencies (React, Tailwind, etc.) — this is intentionally plain HTML/CSS
+
+## Quick Reference
+
+### Dev Commands
+```bash
+# No build step — open index.html directly or use any static server:
+npx serve .                    # Quick local server
+python -m http.server 8000     # Alternative
+```
