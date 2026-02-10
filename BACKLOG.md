@@ -3,7 +3,7 @@
 ## MVP Launch
 
 ### DNS Migration
-**Status:** Pending | **Priority:** High
+**Status:** Complete | **Priority:** High
 
 Point `beerock.com` → Vercel, move Beerock Studios → `studios.beerock.com`, update FTW.in redirect. See [DNS-MIGRATION.md](DNS-MIGRATION.md) for full step-by-step plan.
 
