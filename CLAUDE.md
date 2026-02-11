@@ -4,10 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Beerock is a credibility site for Brock Busby's fractional product leadership practice. It supports warm leads — visitors arrive after a conversation and are validating their gut feeling, not discovering Beerock for the first time. The target audience is Series A-D founders/executives who need product leadership without full-time overhead.
+BrockBusby.com is a credibility site for Brock Busby's fractional product leadership practice. It supports warm leads — visitors arrive after a conversation and are validating their gut feeling, not discovering Brock for the first time. The target audience is Series A-D founders/executives who need product leadership without full-time overhead.
 
-**Live URL**: https://beerock.com
-**GitHub**: https://github.com/beerock/beerock
+**Live URL**: https://brockbusby.com
+**GitHub**: https://github.com/beerock/fractional
 
 ## Design Principles
 
@@ -63,7 +63,7 @@ Hosted on Vercel with automatic deploys from `main` branch on GitHub. No build c
 3. **If on a feature branch:** Confirm with user — continue on current branch or switch?
 4. Once confirmed, proceed for the rest of the session without re-prompting.
 
-**Worktree paths:** `../beerock-worktrees/<branch-name>`
+**Worktree paths:** `../fractional-worktrees/<branch-name>`
 
 See global `~/.claude/CLAUDE.md` for full worktree workflow conventions (creation, setup, cleanup).
 

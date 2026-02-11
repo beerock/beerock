@@ -10,4 +10,4 @@ Point `beerock.com` → Vercel, move Beerock Studios → `studios.beerock.com`, 
 ### Squarespace Rebuild
 **Status:** Future | **Priority:** Medium
 
-Scrape Beerock Studios from Squarespace (content, images, assets), rebuild as a static HTML/CSS site, and host on Vercel under `studios.beerock.com`. Goal: stop paying for Squarespace.
+Scrape Beerock portfolio from Squarespace (content, images, assets), rebuild as a static HTML/CSS site, and host on Vercel under `beerock.com`. Goal: stop paying for Squarespace.
