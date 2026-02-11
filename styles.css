@@ -355,7 +355,7 @@ section:last-of-type {
 .footer-beerock {
   font-size: 13px;
   color: var(--muted);
-  opacity: 0.6;
+  opacity: 0.8;
   transition: opacity 0.2s ease, color 0.2s ease;
 }
 
@@ -367,7 +367,7 @@ section:last-of-type {
 .footer-copyright {
   font-size: 11px;
   color: var(--muted);
-  opacity: 0.5;
+  opacity: 0.65;
 }
 
 /* ========================================
