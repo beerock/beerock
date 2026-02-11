@@ -46,6 +46,9 @@ DNS-MIGRATION.md    → DNS migration checklist (completed)
 - **Colors**: Warm editorial palette as CSS variables (`--bg: #FAF9F7` warm cream, `--text: #2C2420` dark brown, `--accent: #B86B4A` terracotta, `--muted: #9A8B80` warm gray)
 - **Typography**: Source Serif 4 (serif, display/headlines), Work Sans (sans-serif, body), loaded from Google Fonts
 - **Wordmark**: "Brock" + "Busby" both Source Serif 4 weight 500 via `.wordmark-first` / `.wordmark-last`
+- **Hero**: Asymmetric — headshot overlaps into logos section on desktop (transform: translateY(40px)), disabled on tablet/mobile
+- **Footer**: Tiered hierarchy — Beerock link (opacity 0.8), copyright (opacity 0.65, smaller)
+- **OG image**: Left-aligned editorial layout (og-image.png), terracotta tagline readable but could be improved
 - **Fluid sizing**: `clamp()` for responsive typography
 - **Layout**: Max-width 900px, CSS Grid for hero and proof-grid, Flexbox for nav and problem statements
 - **Breakpoints**: 1024px (desktop), 768px (tablet/mobile transition)
@@ -81,6 +84,7 @@ See global `~/.claude/CLAUDE.md` for full worktree workflow conventions (creatio
 - **No JavaScript**: Adding JS breaks a core design principle. Only add if user explicitly requests it.
 - **CSS variables only**: Never use hardcoded hex colors — always reference `--bg`, `--text`, `--accent`, `--muted`.
 - **Vercel deploys from `main`**: Anything merged to `main` goes live immediately.
+- **SVG favicon**: Can't load Google Fonts — uses Georgia fallback. Weight differences imperceptible at 32x32.
 
 ## Always Do
 
