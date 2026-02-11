@@ -33,7 +33,7 @@ To develop, open `index.html` in a browser or use any static file server.
 ```
 index.html          → Single-page document (all content)
 styles.css          → All styling, design system, responsive breakpoints
-images/             → Headshot, OG image, apple touch icon
+images/             → Headshot, OG image (og-image.png), apple touch icon
 favicon.svg         → SVG favicon
 favicon.ico         → ICO fallback
 BACKLOG.md          → Feature/task backlog (not in CLAUDE.md)
@@ -45,7 +45,7 @@ DNS-MIGRATION.md    → DNS migration checklist (completed)
 
 - **Colors**: Warm editorial palette as CSS variables (`--bg: #FAF9F7` warm cream, `--text: #2C2420` dark brown, `--accent: #B86B4A` terracotta, `--muted: #9A8B80` warm gray)
 - **Typography**: Source Serif 4 (serif, display/headlines), Work Sans (sans-serif, body), loaded from Google Fonts
-- **Wordmark**: "Brock" (Source Serif 4, weight 500) + "Busby" (Source Serif 4, weight 400) — bold/light split via `.wordmark-first` / `.wordmark-last`
+- **Wordmark**: "Brock" + "Busby" both Source Serif 4 weight 500 via `.wordmark-first` / `.wordmark-last`
 - **Fluid sizing**: `clamp()` for responsive typography
 - **Layout**: Max-width 900px, CSS Grid for hero and proof-grid, Flexbox for nav and problem statements
 - **Breakpoints**: 1024px (desktop), 768px (tablet/mobile transition)
@@ -54,6 +54,13 @@ DNS-MIGRATION.md    → DNS migration checklist (completed)
 ## Deployment
 
 Hosted on Vercel with automatic deploys from `main` branch on GitHub. No build command needed — Vercel serves static files directly.
+
+## Domain Architecture
+
+- **brockbusby.com** → This site (Vercel). DNS managed in Cloudflare.
+- **beerock.com** → Beerock product portfolio (Squarespace, will migrate to Vercel later)
+- **brock@brockbusby.com** → Email via Google Workspace (alias domain on beerock.com workspace)
+- Footer links to beerock.com for portfolio — this is intentional, not circular
 
 ## Git Worktree Safety
 
