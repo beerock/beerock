@@ -81,14 +81,12 @@ See global `~/.claude/CLAUDE.md` for full worktree workflow conventions (creatio
 
 - **No package.json**: This is not a Node project. No `npm install`, no build step.
 - **No JavaScript**: Adding JS breaks a core design principle. Only add if user explicitly requests it.
-- **CSS variables only**: Never use hardcoded hex colors — always reference `--bg`, `--text`, `--accent`, `--muted`.
 - **Vercel deploys from `main`**: Anything merged to `main` goes live immediately.
 - **SVG favicon**: Can't load Google Fonts — uses Georgia fallback. Weight differences imperceptible at 32x32.
 
 ## Always Do
 
 - Track backlog items in [BACKLOG.md](BACKLOG.md) — never in CLAUDE.md
-- Use CSS custom properties (`--bg`, `--text`, `--accent`, `--muted`) for all colors
 - Test changes at desktop (1024px+), tablet (768px), and mobile (<768px)
 - Use `clamp()` for new font sizes to maintain fluid typography
 - Keep external links with `target="_blank" rel="noopener"`
