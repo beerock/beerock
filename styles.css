@@ -1,5 +1,5 @@
 /* ========================================
-   Beerock — Warm Editorial Design System
+   Brock Busby — Warm Editorial Design System
    ======================================== */
 
 :root {
@@ -134,6 +134,14 @@ section:last-of-type {
   font-size: 24px;
   font-weight: 400;
   transition: color 0.2s ease;
+}
+
+.wordmark-first {
+  font-weight: 500;
+}
+
+.wordmark-last {
+  font-weight: 400;
 }
 
 .wordmark:hover {
