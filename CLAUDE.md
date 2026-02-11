@@ -24,7 +24,7 @@ Static HTML/CSS site with no build step or dependencies:
 - **index.html** — Single-page document with sections: nav, hero, client logos, "Where I Help", "Why Me" proof points, CTA, and footer
 - **styles.css** — All styling, including CSS custom properties design system, responsive breakpoints, and component styles
 - **Calendly**: CTA buttons link to `https://calendly.com/brockbusby/30min`
-- **Google Fonts**: Fraunces and Work Sans via preconnect + stylesheet link
+- **Google Fonts**: Source Serif 4 and Work Sans via preconnect + stylesheet link
 
 To develop, open `index.html` in a browser or use any static file server.
 
@@ -44,7 +44,8 @@ DNS-MIGRATION.md    → DNS migration checklist (completed)
 ## Design System (styles.css)
 
 - **Colors**: Warm editorial palette as CSS variables (`--bg: #FAF9F7` warm cream, `--text: #2C2420` dark brown, `--accent: #B86B4A` terracotta, `--muted: #9A8B80` warm gray)
-- **Typography**: Fraunces (serif, display/headlines), Work Sans (sans-serif, body), loaded from Google Fonts
+- **Typography**: Source Serif 4 (serif, display/headlines), Work Sans (sans-serif, body), loaded from Google Fonts
+- **Wordmark**: "Brock" (Source Serif 4, weight 500) + "Busby" (Source Serif 4, weight 400) — bold/light split via `.wordmark-first` / `.wordmark-last`
 - **Fluid sizing**: `clamp()` for responsive typography
 - **Layout**: Max-width 900px, CSS Grid for hero and proof-grid, Flexbox for nav and problem statements
 - **Breakpoints**: 1024px (desktop), 768px (tablet/mobile transition)
