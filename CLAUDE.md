@@ -37,7 +37,6 @@ images/             → Headshot, OG image (og-image.png), apple touch icon
 favicon.svg         → SVG favicon
 favicon.ico         → ICO fallback
 BACKLOG.md          → Feature/task backlog (not in CLAUDE.md)
-DNS-MIGRATION.md    → DNS migration checklist (completed)
 .claude/            → Claude Code hooks and agents
 ```
 
