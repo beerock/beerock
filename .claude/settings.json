@@ -17,6 +17,17 @@
           }
         ]
       }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -Command \"$branch = git branch --show-current; if ($branch -eq 'main') { Write-Output 'WARNING: You are editing files on main branch!' }\""
+          }
+        ]
+      }
     ]
   }
 }

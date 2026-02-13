@@ -1,7 +1,5 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
 ## Project Overview
 
 BrockBusby.com is a credibility site for Brock Busby's fractional product leadership practice. It supports warm leads — visitors arrive after a conversation and are validating their gut feeling, not discovering Brock for the first time. The target audience is Series A-D founders/executives who need product leadership without full-time overhead.
@@ -40,9 +38,14 @@ BACKLOG.md          → Feature/task backlog (not in CLAUDE.md)
 .claude/            → Claude Code hooks and agents
 ```
 
+### Claude Code Customizations
+- **`/audit`**, **`/doc-sync`**, **`/ship`** — global skills in `~/.claude/skills/`
+- Skills are prompt templates (SKILL.md files), not callable functions
+- **PostToolUse hook**: Warns on Edit/Write when on `main` branch
+
 ## Design System (styles.css)
 
-- **Colors**: Warm editorial palette as CSS variables (`--bg: #FAF9F7` warm cream, `--text: #2C2420` dark brown, `--accent: #B86B4A` terracotta, `--muted: #9A8B80` warm gray)
+- **Colors**: CSS variables (`--bg: #FAF9F7` warm cream, `--text: #2C2420` dark brown, `--accent: #B86B4A` terracotta, `--muted: #9A8B80` warm gray)
 - **Typography**: Source Serif 4 (serif, display/headlines), Work Sans (sans-serif, body), loaded from Google Fonts
 - **Wordmark**: "Brock" + "Busby" both Source Serif 4 weight 500 via `.wordmark-first` / `.wordmark-last`
 - **Hero**: Asymmetric — headshot overlaps into logos section on desktop (transform: translateY(40px)), disabled on tablet/mobile
@@ -57,25 +60,18 @@ BACKLOG.md          → Feature/task backlog (not in CLAUDE.md)
 
 Hosted on Vercel with automatic deploys from `main` branch on GitHub. No build command needed — Vercel serves static files directly.
 
-## Domain Architecture
-
-- **brockbusby.com** → This site (Vercel). DNS managed in Cloudflare.
-- **beerock.com** → Beerock product portfolio (Squarespace, will migrate to Vercel later)
-- **brock@brockbusby.com** → Email via Google Workspace (alias domain on beerock.com workspace)
-- Footer links to beerock.com for portfolio — this is intentional, not circular
-
 ## Git Worktree Safety
 
-**At the start of every session**, before making any file changes:
+**At the start of EVERY new session**, before making any file changes:
 
-1. Check current branch: `git branch --show-current`
-2. **If on `main`:** Stop and alert the user. Suggest creating a worktree or feature branch based on the task.
-3. **If on a feature branch:** Confirm with user — continue on current branch or switch?
-4. Once confirmed, proceed for the rest of the session without re-prompting.
+1. **Detect environment** using `git worktree list` and `git branch --show-current`
+2. **If on `main`:** STOP, alert user, suggest worktree or branch
+3. **If on a feature branch:** Confirm and proceed
+4. **Once confirmed:** No further prompting needed
 
 **Worktree paths:** `../fractional-worktrees/<branch-name>`
 
-See global `~/.claude/CLAUDE.md` for full worktree workflow conventions (creation, setup, cleanup).
+See `~/.claude/CLAUDE.md` for full worktree conventions (auto-setup, cleanup, mid-session migration).
 
 ## Critical Gotchas
 
@@ -107,3 +103,7 @@ See global `~/.claude/CLAUDE.md` for full worktree workflow conventions (creatio
 npx serve .                    # Quick local server
 python -m http.server 8000     # Alternative
 ```
+
+---
+
+*Last Updated: February 13, 2026*
