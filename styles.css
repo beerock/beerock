@@ -1,21 +1,24 @@
 /* ========================================
    BrockBusby.com — Design System
-   Type Forward + Warmth
+   Type Forward + Warmth v2
    Bricolage Grotesque + Newsreader
    ======================================== */
 
 /* --- Design Tokens --- */
 :root {
   --bg: #F6F1EB;
-  --bg-warm: #EDE6DC;
+  --bg-warm: #EBE4DA;
+  --bg-panel: #E8E0D5;
   --text: #1A1714;
   --accent: #B5562E;
   --accent-hover: #9A4826;
+  --accent-soft: rgba(181, 86, 46, 0.08);
   --muted: #958679;
   --light: #B5ADA3;
   --rule: rgba(26, 23, 20, 0.10);
   --rule-warm: rgba(149, 134, 121, 0.22);
-  --surface: rgba(181, 86, 46, 0.04);
+  --surface: rgba(181, 86, 46, 0.07);
+  --surface-strong: rgba(181, 86, 46, 0.10);
 }
 
 /* --- Reset & Foundation --- */
@@ -37,8 +40,7 @@ body {
   font-size: 17px;
   line-height: 1.7;
   color: var(--text);
-  background: linear-gradient(175deg, var(--bg) 0%, var(--bg-warm) 35%, var(--bg) 100%);
-  background-attachment: fixed;
+  background-color: var(--bg);
   min-height: 100vh;
 }
 
@@ -78,10 +80,10 @@ p {
 }
 
 .narrow {
-  max-width: 540px;
+  max-width: 560px;
 }
 
-/* --- Section Labels --- */
+/* --- Section System --- */
 .section-label {
   font-family: 'Bricolage Grotesque', sans-serif;
   font-size: 10px;
@@ -89,7 +91,7 @@ p {
   text-transform: uppercase;
   letter-spacing: 0.2em;
   color: var(--muted);
-  margin-bottom: 48px;
+  margin-bottom: 40px;
   display: block;
 }
 
@@ -155,12 +157,17 @@ p {
 }
 
 /* ========================================
-   The Hook
+   The Hook — Visual Moment
    ======================================== */
 
 .hook {
-  padding: 80px 0 72px;
-  border-bottom: 1px solid var(--rule);
+  background-color: var(--bg-warm);
+  padding: 72px 0;
+}
+
+.hook-inner {
+  border-left: 4px solid var(--accent);
+  padding-left: 32px;
 }
 
 .hook-lede {
@@ -205,30 +212,33 @@ p {
    ======================================== */
 
 .proof {
+  background-color: var(--bg-warm);
   padding: 80px 0;
-  border-bottom: 1px solid var(--rule);
 }
 
+/* -- Stats grid -- */
 .proof-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
   margin-bottom: 56px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--rule-warm);
 }
 
 .proof-stat {
-  padding: 40px 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-.proof-stat:first-child {
-  padding-top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .stat-number {
   font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: clamp(72px, 14vw, 140px);
+  font-size: clamp(56px, 10vw, 100px);
   font-weight: 800;
   line-height: 0.9;
   letter-spacing: -0.03em;
-  color: var(--text);
+  color: var(--accent);
   display: block;
   animation: settle 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -254,37 +264,53 @@ p {
   font-weight: 400;
   color: var(--muted);
   letter-spacing: 0.02em;
-  margin-top: 12px;
+}
+
+/* -- Awards -- */
+.proof-awards {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 40px;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+}
+
+/* -- Credentials card -- */
+.proof-card {
+  background-color: var(--bg-panel);
+  padding: 32px 36px;
+  border-radius: 6px;
+}
+
+.proof-card-label {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  margin-bottom: 20px;
   display: block;
 }
 
-.proof-awards {
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: 16px;
-  font-weight: 400;
-  font-style: italic;
-  color: var(--text);
-  opacity: 0.7;
-  margin-bottom: 48px;
-  line-height: 1.6;
-}
-
+/* -- Logos -- */
 .proof-logos {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 20px;
-  margin-bottom: 24px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--rule);
+  gap: 8px 24px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule-warm);
 }
 
 .proof-logos span {
-  font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--light);
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted);
   transition: color 0.15s ease-out;
 }
 
@@ -292,9 +318,10 @@ p {
   color: var(--text);
 }
 
+/* -- Press -- */
 .proof-press {
-  font-size: 15px;
-  font-weight: 300;
+  font-size: 14px;
+  font-weight: 400;
   color: var(--muted);
 }
 
@@ -333,49 +360,49 @@ p {
    ======================================== */
 
 .context {
+  background-color: var(--bg-warm);
   padding: 72px 0;
-  border-bottom: 1px solid var(--rule);
 }
 
 .context-inner {
   display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 44px;
+  grid-template-columns: 260px 1fr;
+  gap: 48px;
   align-items: start;
 }
 
 .context-photo img {
   width: 100%;
-  border-radius: 4px;
+  border-radius: 6px;
   box-shadow:
-    0 6px 24px rgba(26, 23, 20, 0.08),
-    0 2px 8px rgba(26, 23, 20, 0.05);
+    0 8px 32px rgba(26, 23, 20, 0.10),
+    0 2px 8px rgba(26, 23, 20, 0.06);
   transition: box-shadow 0.3s ease-out;
 }
 
 .context-photo img:hover {
   box-shadow:
-    0 10px 32px rgba(26, 23, 20, 0.12),
-    0 4px 12px rgba(26, 23, 20, 0.07);
+    0 12px 40px rgba(26, 23, 20, 0.14),
+    0 4px 12px rgba(26, 23, 20, 0.08);
 }
 
 .context-text {
-  padding-top: 4px;
+  padding-top: 8px;
 }
 
 .context-text p {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.7;
   color: var(--text);
-  opacity: 0.75;
+  opacity: 0.8;
 }
 
 /* ========================================
-   Footer
+   Footer — CTA Moment
    ======================================== */
 
 .site-footer {
-  background: var(--surface);
+  background-color: var(--surface-strong);
   padding: 80px 0 48px;
   text-align: center;
 }
@@ -391,9 +418,9 @@ p {
 
 .btn-filled {
   display: inline-block;
-  padding: 14px 40px;
-  background: var(--text);
-  color: var(--bg);
+  padding: 16px 44px;
+  background: var(--accent);
+  color: #fff;
   font-family: 'Bricolage Grotesque', sans-serif;
   font-size: 14px;
   font-weight: 600;
@@ -401,13 +428,14 @@ p {
   text-transform: uppercase;
   text-decoration: none;
   border: none;
+  border-radius: 4px;
   transition: all 0.15s ease-out;
 }
 
 .btn-filled:hover {
-  background: var(--accent);
+  background: var(--accent-hover);
   transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(181, 86, 46, 0.2);
+  box-shadow: 0 6px 20px rgba(181, 86, 46, 0.25);
 }
 
 .btn-filled:focus-visible {
@@ -486,7 +514,7 @@ p {
   }
 
   .hook {
-    padding: 64px 0 60px;
+    padding: 60px 0;
   }
 
   .what-i-do,
@@ -498,12 +526,20 @@ p {
     padding: 64px 0;
   }
 
+  .proof-stats {
+    gap: 36px;
+  }
+
   .stat-number {
-    font-size: clamp(64px, 12vw, 100px);
+    font-size: clamp(48px, 10vw, 80px);
+  }
+
+  .context {
+    padding: 60px 0;
   }
 
   .context-inner {
-    grid-template-columns: 190px 1fr;
+    grid-template-columns: 220px 1fr;
     gap: 36px;
   }
 
@@ -537,15 +573,15 @@ p {
   }
 
   .hook {
-    padding: 48px 0 44px;
+    padding: 44px 0;
   }
 
-  .hook-lede {
-    font-size: 18px;
+  .hook-inner {
+    padding-left: 24px;
   }
 
   .section-label {
-    margin-bottom: 36px;
+    margin-bottom: 32px;
   }
 
   .what-i-do,
@@ -557,25 +593,36 @@ p {
     padding: 52px 0;
   }
 
-  .proof-stat {
-    padding: 28px 0;
+  .proof-stats {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-bottom: 40px;
+    padding-bottom: 36px;
   }
 
   .stat-number {
-    font-size: clamp(48px, 15vw, 72px);
+    font-size: clamp(44px, 14vw, 64px);
   }
 
   .stat-label {
     font-size: 12px;
-    margin-top: 8px;
   }
 
-  .proof-stats {
-    margin-bottom: 40px;
+  .proof-awards {
+    font-size: 14px;
+    margin-bottom: 32px;
+  }
+
+  .proof-card {
+    padding: 24px;
   }
 
   .proof-logos {
-    gap: 4px 16px;
+    gap: 6px 16px;
+  }
+
+  .proof-logos span {
+    font-size: 13px;
   }
 
   .context {
@@ -588,7 +635,8 @@ p {
   }
 
   .context-photo {
-    max-width: 180px;
+    max-width: 220px;
+    margin: 0 auto;
   }
 
   .site-footer {
