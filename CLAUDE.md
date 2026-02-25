@@ -49,11 +49,11 @@ BACKLOG.md          → Feature/task backlog (not in CLAUDE.md)
 - **Typography**: Newsreader (display serif, headlines/stats/quotes), DM Sans (body sans-serif), loaded from Google Fonts
 - **Wordmark**: "Brock Busby" in Newsreader italic 300 weight via `.wordmark`
 - **Hero**: Centered headline with brass em-dash, horizontal rule divider, body paragraph below
-- **Footer**: Beerock link + easter egg line + copyright
+- **Footer**: Links stacked on mobile (Let's Talk → email → LinkedIn), horizontal row on tablet+. Beerock.com in copyright line. Easter egg + copyright below.
 - **OG image**: Left-aligned editorial layout (og-image.png) with Newsreader typography and brass accent rule
 - **Credentials section**: Stats as flex column (never side-by-side), Nike stat uses `--growth` flex layout with arrow, proof groups with editorial labels ("Industry honors", "Press"), centered on mobile
 - **Fluid sizing**: `clamp()` for responsive typography
-- **Layout**: Max-width 900px, CSS Grid for hero and proof-grid, Flexbox for nav and problem statements
+- **Layout**: Max-width 840px, Flexbox-based layout throughout
 - **Breakpoints**: 1024px (desktop), 768px (tablet/mobile transition)
 - **Transitions**: Consistent 0.2s ease on interactive elements
 
