@@ -85,6 +85,8 @@ See `~/.claude/CLAUDE.md` for full worktree conventions (auto-setup, cleanup, mi
 - **Minimal JavaScript**: Inline scroll-reveal script (IntersectionObserver, respects `prefers-reduced-motion`) is the only JS. No frameworks, no external scripts.
 - **Vercel deploys from `main`**: Anything merged to `main` goes live immediately.
 - **SVG favicon**: Brass background (#9B7B4D) + white "B" in Newsreader/Georgia. Can't load Google Fonts in SVG — uses Georgia fallback.
+- **OG images must be PNG**: Social crawlers (iMessage, Twitter, Facebook) don't reliably support WebP.
+- **Chrome path on this machine**: `"/c/Program Files (x86)/Google/Chrome/Application/chrome.exe"` — used for headless screenshots.
 
 ## Always Do
 
@@ -96,7 +98,7 @@ See `~/.claude/CLAUDE.md` for full worktree conventions (auto-setup, cleanup, mi
 
 ## Never Do
 
-- Use hardcoded color values — always use CSS variables
+- Use hardcoded color values — always use CSS variables (exception: `rgba()` opacity variants of base colors are acceptable)
 - Add JavaScript beyond the existing scroll-reveal script without explicit request
 - Use inline styles — all styling goes in `styles.css`
 - Add framework dependencies (React, Tailwind, etc.) — this is intentionally plain HTML/CSS
@@ -110,8 +112,13 @@ npx serve .                    # Quick local server
 python -m http.server 8000     # Alternative
 ```
 
----
+### Image Tools
+```bash
+# WebP conversion + resize (headshot)
+npx --yes sharp-cli -i <input> -o <output> -f webp -q 88 resize 880 880
 
-- **Never Do exception**: Hardcoded `rgba()` values for opacity variants of base colors (e.g., `rgba(155, 123, 77, 0.3)` for accent at 30% opacity) are acceptable — creating CSS variables for every opacity level is over-engineering for a 2-file static site.
+# OG image screenshot (1200x630)
+"/c/Program Files (x86)/Google/Chrome/Application/chrome.exe" --headless=new "--screenshot=<absolute-path>.png" --window-size=1200,630 --disable-gpu --hide-scrollbars "file:///<absolute-path>.html"
+```
 
 *Last Updated: February 25, 2026*
