@@ -1,33 +1,39 @@
 /* ========================================
-   BrockBusby.com — Design System
-   Type Forward + Warmth v2
-   Bricolage Grotesque + Newsreader
+   BrockBusby.com — Redesign v4
+   "The Feature" — Editorial Print
+   Newsreader + DM Sans
+   Mobile-first responsive
    ======================================== */
 
 /* --- Design Tokens --- */
 :root {
-  --bg: #F6F1EB;
-  --bg-warm: #EBE4DA;
-  --bg-panel: #E8E0D5;
-  --text: #1A1714;
-  --accent: #B5562E;
-  --accent-hover: #9A4826;
-  --accent-soft: rgba(181, 86, 46, 0.08);
-  --muted: #958679;
-  --light: #B5ADA3;
-  --rule: rgba(26, 23, 20, 0.10);
-  --rule-warm: rgba(149, 134, 121, 0.22);
-  --surface: rgba(181, 86, 46, 0.07);
-  --surface-strong: rgba(181, 86, 46, 0.10);
+  --bg: #F5F1EA;
+  --bg-alt: #EBE6DC;
+  --bg-dark: #181715;
+  --text: #1A1816;
+  --text-secondary: #5D5650;
+  --text-on-dark: #F2EDE5;
+  --accent: #9B7B4D;
+  --accent-hover: #826639;
+  --muted: #8B847D;
+  --light: #A8A29B;
+  --rule: rgba(26, 24, 22, 0.1);
+  --rule-warm: rgba(139, 132, 125, 0.2);
+
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* --- Reset & Foundation --- */
+/* --- Reset --- */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+/* --- Foundation --- */
 html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
@@ -35,13 +41,26 @@ html {
 }
 
 body {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: var(--font-body);
   font-weight: 400;
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.7;
   color: var(--text);
   background-color: var(--bg);
   min-height: 100vh;
+}
+
+/* Paper grain — tactile surface feel */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.03;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
 }
 
 ::selection {
@@ -58,7 +77,7 @@ img {
 a {
   color: inherit;
   text-decoration: none;
-  transition: color 0.15s ease-out;
+  transition: color 0.15s ease;
 }
 
 a:focus-visible {
@@ -67,62 +86,108 @@ a:focus-visible {
   border-radius: 2px;
 }
 
-p {
-  font-weight: 300;
-}
-
 /* --- Layout --- */
 .container {
-  max-width: 920px;
+  max-width: 840px;
   margin: 0 auto;
-  padding-left: 48px;
-  padding-right: 48px;
+  padding: 0 20px;
 }
 
 .narrow {
-  max-width: 560px;
+  max-width: 600px;
 }
 
-/* --- Section System --- */
-.section-label {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 10px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  color: var(--muted);
-  margin-bottom: 40px;
-  display: block;
+/* --- Keyframes --- */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
+
+@keyframes draw-across {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* --- Scroll Reveal --- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s var(--ease-out),
+              transform 0.7s var(--ease-out);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered children */
+[data-reveal-stagger] > * {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s var(--ease-out),
+              transform 0.6s var(--ease-out);
+}
+
+[data-reveal-stagger].is-visible > *:nth-child(1) { transition-delay: 0s; opacity: 1; transform: translateY(0); }
+[data-reveal-stagger].is-visible > *:nth-child(2) { transition-delay: 0.1s; opacity: 1; transform: translateY(0); }
+[data-reveal-stagger].is-visible > *:nth-child(3) { transition-delay: 0.2s; opacity: 1; transform: translateY(0); }
 
 /* ========================================
-   Header
+   1. Header
    ======================================== */
 
 .site-header {
-  padding: 44px 0 40px;
-  border-bottom: 1px solid var(--rule);
+  padding: 24px 0 20px;
+  position: relative;
+}
+
+.site-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--rule);
+  transform-origin: left;
+  animation: draw-across 0.9s var(--ease-out) 0.3s both;
 }
 
 .header-inner {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
+  gap: 16px;
 }
 
-.header-identity {
+.header-left {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .wordmark {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 40px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
   line-height: 1;
   color: var(--text);
-  transition: color 0.15s ease-out;
+  letter-spacing: -0.01em;
+  transition: color 0.15s ease;
+  animation: reveal-up 0.6s var(--ease-out) 0.1s both;
+  white-space: nowrap;
 }
 
 .wordmark:hover {
@@ -130,363 +195,513 @@ p {
 }
 
 .header-title {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
   margin-top: 6px;
+  animation: reveal-up 0.5s var(--ease-out) 0.2s both;
 }
 
 .header-cta {
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: var(--font-body);
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.03em;
   color: var(--text);
-  padding: 10px 0;
-  border-bottom: 2px solid var(--text);
-  transition: all 0.15s ease-out;
+  position: relative;
+  padding: 4px 0;
+  flex-shrink: 0;
+  transition: color 0.15s ease;
+  animation: reveal-up 0.5s var(--ease-out) 0.3s both;
+}
+
+.header-cta::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-out);
 }
 
 .header-cta:hover {
   color: var(--accent);
-  border-bottom-color: var(--accent);
+}
+
+.header-cta:hover::after {
+  transform: scaleX(1);
 }
 
 /* ========================================
-   The Hook — Visual Moment
+   2. Hero
    ======================================== */
 
-.hook {
-  background-color: var(--bg-warm);
-  padding: 72px 0;
+.hero {
+  padding: 48px 0 56px;
 }
 
-.hook-inner {
-  border-left: 4px solid var(--accent);
-  padding-left: 32px;
-}
-
-.hook-lede {
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: clamp(18px, 2.4vw, 21px);
-  font-weight: 400;
-  line-height: 1.75;
-  color: var(--text);
-  margin-bottom: 28px;
-}
-
-.hook-range {
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: 17px;
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 7.5vw, 60px);
   font-weight: 300;
-  line-height: 1.7;
-  color: var(--text);
-  opacity: 0.78;
-}
-
-/* ========================================
-   What I Do
-   ======================================== */
-
-.what-i-do {
-  padding: 72px 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-.what-i-do p {
-  font-size: 17px;
-  line-height: 1.7;
-  margin-bottom: 20px;
-}
-
-.what-i-do p:last-of-type {
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  max-width: 680px;
   margin-bottom: 0;
+  animation: reveal-up 0.8s var(--ease-out) 0.4s both;
+}
+
+.hero-dash {
+  color: var(--accent);
+}
+
+/* Editorial brass rule under headline */
+.hero-rule {
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: var(--accent);
+  border: none;
+  margin: 28px 0;
+  opacity: 0.6;
+  animation: reveal-up 0.6s var(--ease-out) 0.6s both;
+}
+
+.hero-body {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  max-width: 560px;
+  animation: reveal-up 0.7s var(--ease-out) 0.65s both;
 }
 
 /* ========================================
-   Proof — Signature Moment
+   3. How I Help
    ======================================== */
 
-.proof {
-  background-color: var(--bg-warm);
-  padding: 80px 0;
+.how-i-help {
+  padding: 48px 0;
 }
 
-/* -- Stats grid -- */
-.proof-stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  margin-bottom: 56px;
-  padding-bottom: 48px;
-  border-bottom: 1px solid var(--rule-warm);
-}
-
-.proof-stat {
+.help-cards {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  max-width: 640px;
 }
 
-.stat-number {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: clamp(56px, 10vw, 100px);
-  font-weight: 800;
-  line-height: 0.9;
-  letter-spacing: -0.03em;
-  color: var(--accent);
-  display: block;
-  animation: settle 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+.help-card {
+  padding: 28px 0;
+  border-top: 1px solid var(--rule);
 }
 
-.proof-stat:nth-child(2) .stat-number {
-  animation-delay: 0.15s;
-}
-
-@keyframes settle {
-  from {
-    letter-spacing: 0.02em;
-    opacity: 0;
-  }
-  to {
-    letter-spacing: -0.03em;
-    opacity: 1;
-  }
-}
-
-.stat-label {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 13px;
-  font-weight: 400;
-  color: var(--muted);
-  letter-spacing: 0.02em;
-}
-
-/* -- Awards -- */
-.proof-awards {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--text);
-  margin-bottom: 40px;
-  line-height: 1.6;
-  letter-spacing: 0.01em;
-}
-
-/* -- Credentials card -- */
-.proof-card {
-  background-color: var(--bg-panel);
-  padding: 32px 36px;
-  border-radius: 6px;
-}
-
-.proof-card-label {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 10px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  color: var(--muted);
-  margin-bottom: 20px;
-  display: block;
-}
-
-/* -- Logos -- */
-.proof-logos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  margin-bottom: 20px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--rule-warm);
-}
-
-.proof-logos span {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--muted);
-  transition: color 0.15s ease-out;
-}
-
-.proof-logos span:hover {
-  color: var(--text);
-}
-
-/* -- Press -- */
-.proof-press {
-  font-size: 14px;
-  font-weight: 400;
-  color: var(--muted);
-}
-
-.proof-press a {
-  color: var(--accent);
-  border-bottom: 1px solid var(--rule-warm);
-  transition: all 0.15s ease-out;
-}
-
-.proof-press a:hover {
-  color: var(--accent-hover);
-  border-bottom-color: var(--accent-hover);
-}
-
-/* ========================================
-   Why Me
-   ======================================== */
-
-.why-me {
-  padding: 72px 0;
+.help-card:last-child {
   border-bottom: 1px solid var(--rule);
 }
 
-.why-me p {
-  font-size: 17px;
-  line-height: 1.7;
-  margin-bottom: 24px;
+.help-quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(19px, 2.8vw, 24px);
+  line-height: 1.35;
+  color: var(--text);
+  margin-bottom: 12px;
 }
 
-.why-me p:last-of-type {
+.help-response {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+/* ========================================
+   4. Logo Bar
+   ======================================== */
+
+.logo-bar {
+  padding: 40px 0;
+  background: var(--bg-alt);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.logo-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 28px;
+}
+
+.logo-row span {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: color 0.15s ease;
+}
+
+.logo-row span:hover {
+  color: var(--accent);
+}
+
+/* ========================================
+   5. Origin Story — "I Get It"
+   ======================================== */
+
+.origin-story {
+  padding: 48px 0;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 4.5vw, 34px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-bottom: 20px;
+}
+
+.origin-story p,
+.team p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.origin-story p:last-child,
+.team p:last-child {
   margin-bottom: 0;
 }
 
+/* "For context" annotation */
+.context-note {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+  border-left: 2px solid var(--rule-warm);
+  padding-left: 16px;
+  margin-top: 20px;
+}
+
+/* Inline text links */
+.origin-story a,
+.builder-line a,
+.context-note a,
+.credentials-press a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: rgba(155, 123, 77, 0.3);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s ease, color 0.15s ease;
+}
+
+.origin-story a:hover,
+.builder-line a:hover,
+.context-note a:hover,
+.credentials-press a:hover {
+  text-decoration-color: var(--accent);
+  color: var(--accent-hover);
+}
+
 /* ========================================
-   Headshot + Context
+   6 & 8. Quote Dividers
    ======================================== */
 
-.context {
-  background-color: var(--bg-warm);
-  padding: 72px 0;
+.quote-divider {
+  background: var(--bg-alt);
+  padding: 56px 0;
+  text-align: center;
+  position: relative;
 }
 
-.context-inner {
-  display: grid;
-  grid-template-columns: 260px 1fr;
-  gap: 48px;
-  align-items: start;
+.pull-quote {
+  max-width: 600px;
+  margin: 0 auto;
+  border: none;
 }
 
-.context-photo img {
-  width: 100%;
-  border-radius: 6px;
-  box-shadow:
-    0 8px 32px rgba(26, 23, 20, 0.10),
-    0 2px 8px rgba(26, 23, 20, 0.06);
-  transition: box-shadow 0.3s ease-out;
+/* Decorative brass rule above quote */
+.pull-quote::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: var(--accent);
+  opacity: 0.45;
+  margin: 0 auto 32px;
 }
 
-.context-photo img:hover {
-  box-shadow:
-    0 12px 40px rgba(26, 23, 20, 0.14),
-    0 4px 12px rgba(26, 23, 20, 0.08);
+.pull-quote p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(20px, 3.5vw, 30px);
+  line-height: 1.45;
+  color: var(--text);
 }
 
-.context-text {
-  padding-top: 8px;
+.pull-quote cite {
+  display: block;
+  margin-top: 20px;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
-.context-text p {
+.builder-line {
+  margin-top: 36px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ========================================
+   7. Team
+   ======================================== */
+
+.team {
+  padding: 48px 0;
+}
+
+/* ========================================
+   9. The Ask
+   ======================================== */
+
+.the-ask {
+  padding: 64px 0;
+  text-align: center;
+  background: var(--bg-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle warm glow from below */
+.the-ask::before {
+  content: '';
+  position: absolute;
+  bottom: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+  height: 60%;
+  background: radial-gradient(ellipse, rgba(155, 123, 77, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.ask-heading {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 8vw, 56px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  color: var(--text-on-dark);
+  position: relative;
+  z-index: 1;
+}
+
+.ask-body {
   font-size: 16px;
   line-height: 1.7;
-  color: var(--text);
-  opacity: 0.8;
+  color: rgba(242, 237, 229, 0.6);
+  max-width: 420px;
+  margin: 0 auto 36px;
+  position: relative;
+  z-index: 1;
 }
 
-/* ========================================
-   Footer — CTA Moment
-   ======================================== */
-
-.site-footer {
-  background-color: var(--surface-strong);
-  padding: 80px 0 48px;
-  text-align: center;
-}
-
-.footer-cta-heading {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: clamp(32px, 5vw, 48px);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  margin-bottom: 32px;
-  color: var(--text);
-}
-
-.btn-filled {
+.btn-primary {
   display: inline-block;
   padding: 16px 44px;
   background: var(--accent);
   color: #fff;
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 14px;
+  font-family: var(--font-body);
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  text-decoration: none;
-  border: none;
   border-radius: 4px;
-  transition: all 0.15s ease-out;
+  position: relative;
+  z-index: 1;
+  transition: all 0.25s var(--ease-out);
 }
 
-.btn-filled:hover {
+.btn-primary:hover {
   background: var(--accent-hover);
+  color: #fff;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(181, 86, 46, 0.25);
+  box-shadow: 0 8px 24px rgba(155, 123, 77, 0.35);
 }
 
-.btn-filled:focus-visible {
+.btn-primary:active {
+  transform: translateY(0);
+  transition-duration: 0.08s;
+}
+
+.btn-primary:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 
-.footer-links {
-  margin-top: 28px;
+/* ========================================
+   10. Credentials
+   ======================================== */
+
+.credentials {
+  background: var(--bg-alt);
+  padding: 48px 0;
+}
+
+.credentials-inner {
   display: flex;
-  justify-content: center;
-  gap: 6px;
-  font-size: 14px;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.credentials-photo img {
+  width: 100%;
+  max-width: 240px;
+  border-radius: 6px;
+  box-shadow:
+    0 8px 28px rgba(26, 24, 22, 0.1),
+    0 2px 6px rgba(26, 24, 22, 0.06);
+  margin: 0 auto;
+}
+
+.credentials-bio {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+}
+
+.credentials-stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--rule-warm);
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 12vw, 80px);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  display: block;
+}
+
+.stat-label {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
   color: var(--muted);
+  max-width: 160px;
+}
+
+.credentials-awards {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.credentials-press {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* ========================================
+   11. Footer
+   ======================================== */
+
+.site-footer {
+  padding: 40px 0;
+  text-align: center;
+  border-top: 1px solid var(--rule);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 10px;
+  font-size: 14px;
 }
 
 .footer-links a {
   color: var(--muted);
-  border-bottom: 1px solid transparent;
-  transition: all 0.15s ease-out;
+  transition: color 0.15s ease;
 }
 
 .footer-links a:hover {
-  color: var(--text);
-  border-bottom-color: var(--text);
+  color: var(--accent);
 }
 
 .footer-links .sep {
   color: var(--light);
 }
 
-.footer-beerock {
-  display: block;
-  margin-top: 36px;
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  color: var(--light);
-  transition: color 0.15s ease-out;
+/* Easter egg — editor's private note */
+.easter-egg {
+  margin: 32px auto 0;
+  max-width: 400px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+  opacity: 0.5;
+  position: relative;
+  padding-top: 24px;
 }
 
-.footer-beerock:hover {
-  color: var(--text);
+/* Thin rule above the easter egg — discovered, not announced */
+.easter-egg::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--light);
+  opacity: 0.6;
+  margin: 0 auto 24px;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .footer-copyright {
   display: block;
-  margin-top: 12px;
-  font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
-  font-size: 10px;
+  margin-top: 16px;
+  font-size: 11px;
+  font-weight: 400;
   color: var(--light);
   letter-spacing: 0.04em;
 }
@@ -498,152 +713,166 @@ p {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  [data-reveal],
+  [data-reveal-stagger] > * {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
 /* ========================================
-   Responsive — Tablet (768px–1023px)
-   ======================================== */
-
-@media (max-width: 1023px) {
-  .container {
-    padding-left: 32px;
-    padding-right: 32px;
-  }
-
-  .hook {
-    padding: 60px 0;
-  }
-
-  .what-i-do,
-  .why-me {
-    padding: 60px 0;
-  }
-
-  .proof {
-    padding: 64px 0;
-  }
-
-  .proof-stats {
-    gap: 36px;
-  }
-
-  .stat-number {
-    font-size: clamp(48px, 10vw, 80px);
-  }
-
-  .context {
-    padding: 60px 0;
-  }
-
-  .context-inner {
-    grid-template-columns: 220px 1fr;
-    gap: 36px;
-  }
-
-  .site-footer {
-    padding: 64px 0 40px;
-  }
-}
-
-/* ========================================
-   Responsive — Mobile (<768px)
+   Responsive — Tablet (768px+)
    ======================================== */
 
 @media (max-width: 767px) {
+  /* Tighten help card padding on small screens */
+  .help-card {
+    padding: 24px 0;
+  }
+}
+
+@media (min-width: 768px) {
   .container {
-    padding-left: 24px;
-    padding-right: 24px;
+    padding: 0 32px;
   }
 
   .site-header {
-    padding: 28px 0 24px;
-  }
-
-  .header-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
+    padding: 32px 0 28px;
   }
 
   .wordmark {
     font-size: 34px;
   }
 
-  .hook {
-    padding: 44px 0;
+  .header-title {
+    font-size: 11px;
   }
 
-  .hook-inner {
-    padding-left: 24px;
+  .hero {
+    padding: 72px 0 80px;
   }
 
-  .section-label {
-    margin-bottom: 32px;
+  .how-i-help {
+    padding: 64px 0;
   }
 
-  .what-i-do,
-  .why-me {
+  .help-card {
+    padding: 32px 0;
+  }
+
+  .logo-bar {
     padding: 48px 0;
   }
 
-  .proof {
-    padding: 52px 0;
+  .logo-row {
+    gap: 14px 40px;
   }
 
-  .proof-stats {
-    grid-template-columns: 1fr;
+  .logo-row span {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+  }
+
+  .origin-story,
+  .team {
+    padding: 64px 0;
+  }
+
+  .quote-divider {
+    padding: 72px 0;
+  }
+
+  .the-ask {
+    padding: 88px 0;
+  }
+
+  .credentials {
+    padding: 64px 0;
+  }
+
+  .credentials-stats {
+    grid-template-columns: 1fr 1fr;
     gap: 32px;
-    margin-bottom: 40px;
-    padding-bottom: 36px;
-  }
-
-  .stat-number {
-    font-size: clamp(44px, 14vw, 64px);
-  }
-
-  .stat-label {
-    font-size: 12px;
-  }
-
-  .proof-awards {
-    font-size: 14px;
-    margin-bottom: 32px;
-  }
-
-  .proof-card {
-    padding: 24px;
-  }
-
-  .proof-logos {
-    gap: 6px 16px;
-  }
-
-  .proof-logos span {
-    font-size: 13px;
-  }
-
-  .context {
-    padding: 48px 0;
-  }
-
-  .context-inner {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .context-photo {
-    max-width: 220px;
-    margin: 0 auto;
   }
 
   .site-footer {
-    padding: 52px 0 36px;
+    padding: 48px 0;
+  }
+}
+
+/* ========================================
+   Responsive — Desktop (1024px+)
+   ======================================== */
+
+@media (min-width: 1024px) {
+  .container {
+    padding: 0 48px;
   }
 
-  .footer-cta-heading {
-    font-size: 28px;
+  .site-header {
+    padding: 36px 0 32px;
+  }
+
+  .wordmark {
+    font-size: 40px;
+  }
+
+  .hero {
+    padding: 88px 0 96px;
+  }
+
+  .how-i-help {
+    padding: 80px 0;
+  }
+
+  .help-card {
+    padding: 36px 0;
+  }
+
+  .logo-bar {
+    padding: 56px 0;
+  }
+
+  .origin-story,
+  .team {
+    padding: 80px 0;
+  }
+
+  .quote-divider {
+    padding: 88px 0;
+  }
+
+  .the-ask {
+    padding: 112px 0;
+  }
+
+  .credentials {
+    padding: 80px 0;
+  }
+
+  .credentials-inner {
+    flex-direction: row;
+    gap: 48px;
+    align-items: flex-start;
+  }
+
+  .credentials-photo {
+    flex-shrink: 0;
+    width: 260px;
+  }
+
+  .credentials-photo img {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+  }
+
+  .site-footer {
+    padding: 56px 0;
   }
 }
