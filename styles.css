@@ -565,7 +565,7 @@ a:focus-visible {
 
 .credentials-photo img {
   width: 100%;
-  max-width: 240px;
+  max-width: 280px;
   border-radius: 6px;
   box-shadow:
     0 8px 28px rgba(26, 24, 22, 0.1),
@@ -577,26 +577,41 @@ a:focus-visible {
   font-size: 15px;
   line-height: 1.75;
   color: var(--text-secondary);
-  margin-bottom: 28px;
+  margin-bottom: 36px;
 }
 
+/* Stats — always stacked vertically */
 .credentials-stats {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
-  margin-bottom: 28px;
-  padding-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  margin-bottom: 36px;
+  padding-bottom: 36px;
   border-bottom: 1px solid var(--rule-warm);
 }
 
 .stat-number {
   font-family: var(--font-display);
-  font-size: clamp(48px, 12vw, 80px);
+  font-size: clamp(48px, 12vw, 72px);
   font-weight: 400;
   line-height: 0.9;
   letter-spacing: -0.02em;
   color: var(--accent);
   display: block;
+}
+
+/* Growth stat (40% → 60%) — inline flex so it reads as one unit */
+.stat-number--growth {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.stat-arrow {
+  font-size: 0.45em;
+  color: var(--accent);
+  opacity: 0.6;
+  align-self: center;
 }
 
 .stat-label {
@@ -607,7 +622,25 @@ a:focus-visible {
   font-weight: 400;
   line-height: 1.4;
   color: var(--muted);
-  max-width: 160px;
+  max-width: 180px;
+}
+
+/* Proof section — awards + press with editorial labels */
+.credentials-proof {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.proof-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
 }
 
 .credentials-awards {
@@ -616,7 +649,6 @@ a:focus-visible {
   font-size: 15px;
   line-height: 1.6;
   color: var(--text-secondary);
-  margin-bottom: 10px;
 }
 
 .credentials-press {
@@ -722,6 +754,25 @@ a:focus-visible {
   .help-card {
     padding: 24px 0;
   }
+
+  /* Center credentials on mobile — matches centered CTA section above */
+  .credentials {
+    text-align: center;
+  }
+
+  .stat-number--growth {
+    justify-content: center;
+  }
+
+  .stat-label {
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .credentials-proof {
+    align-items: center;
+  }
 }
 
 @media (min-width: 768px) {
@@ -784,8 +835,7 @@ a:focus-visible {
   }
 
   .credentials-stats {
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
+    gap: 40px;
   }
 
   .site-footer {
