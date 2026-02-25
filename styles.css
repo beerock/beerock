@@ -482,10 +482,6 @@ a:focus-visible {
 }
 
 /* Testimonial variant — decorative quote mark instead of brass rule */
-.quote-divider--testimonial {
-  box-shadow: 0 8px 32px rgba(24, 23, 21, 0.15);
-}
-
 .quote-divider--testimonial .pull-quote::before {
   content: '\201C';
   width: auto;
