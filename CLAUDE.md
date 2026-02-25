@@ -49,8 +49,13 @@ BACKLOG.md          → Feature/task backlog (not in CLAUDE.md)
 - **Typography**: Newsreader (display serif, headlines/stats/quotes), DM Sans (body sans-serif), loaded from Google Fonts
 - **Wordmark**: "Brock Busby" in Newsreader italic 300 weight via `.wordmark`
 - **Hero**: Centered headline with brass em-dash, horizontal rule divider, body paragraph below
+- **Brass accents**: Consistent editorial rhythm — hero rule, help card border markers (::before), section heading rules (::before on `.section-heading`), pull-quote decorations, CTA button, credential stats, drop-cap quotes (::first-letter on `.help-quote`)
+- **Help cards**: Italic serif quotes with brass drop-cap `::first-letter` (1.3em), brass accent markers on top border via `::before`
+- **Logo bar**: "Select clients" label above company names, bg-alt background (no borders — bg color change handles separation)
+- **Quote sections**: Bungie quote uses brass horizontal rule (`.pull-quote::before`), Dominic quote uses decorative brass quotation mark (`.quote-divider--testimonial`)
 - **Footer**: Links stacked on mobile (Let's Talk → email → LinkedIn), horizontal row on tablet+. Beerock.com in copyright line. Easter egg + copyright below.
-- **OG image**: Left-aligned editorial layout (og-image.png) with Newsreader typography and brass accent rule
+- **OG image**: Left-aligned editorial layout (og-image.png), optimized for thumbnail legibility — non-italic tagline, 24px subtitle. Kept as PNG for social crawler compatibility.
+- **Headshot**: WebP (127KB) with JPG fallback via `<picture>` element. Resized to 880x880 (2x retina).
 - **Credentials section**: Stats as flex column (never side-by-side), Nike stat uses `--growth` flex layout with arrow, proof groups with editorial labels ("Industry honors", "Press"), centered on mobile
 - **Fluid sizing**: `clamp()` for responsive typography
 - **Layout**: Max-width 840px, Flexbox-based layout throughout
@@ -106,5 +111,7 @@ python -m http.server 8000     # Alternative
 ```
 
 ---
+
+- **Never Do exception**: Hardcoded `rgba()` values for opacity variants of base colors (e.g., `rgba(155, 123, 77, 0.3)` for accent at 30% opacity) are acceptable — creating CSS variables for every opacity level is over-engineering for a 2-file static site.
 
 *Last Updated: February 25, 2026*

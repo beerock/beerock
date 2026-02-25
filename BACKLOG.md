@@ -17,12 +17,12 @@ Updated all content from Beerock → Brock Busby. New client logos (American Exp
 
 Full ground-up redesign: Newsreader + DM Sans typography, linen/brass palette, 11-section editorial layout, scroll reveal animations, credentials section with proof labels, footer restructure (stacked mobile, Beerock.com in copyright), mobile-optimized header (controlled subtitle wrap), hero-to-cards spacing tuned. OG image and favicon updated to match.
 
+### Editorial Polish & Image Optimization
+**Status:** Complete | **Priority:** Medium
+
+Mobile spacing improvements (content sections 48→56px, hero-to-cards gap widened). Editorial brass accents: help card border markers, section heading rules, drop-cap quotes (::first-letter), logo bar "Select clients" label, differentiated quote sections (Bungie=brass rule, Dominic=brass quotation mark). Removed redundant logo bar borders. Headshot optimized: 978KB JPG → 127KB WebP with JPG `<picture>` fallback. OG image redesigned for thumbnail legibility (larger text, non-italic tagline, 315KB → 200KB). Vignette and CTA transition effects tried and rejected — hard cut kept as intentional editorial contrast.
+
 ## Future
-
-### Image Optimization
-**Status:** Future | **Priority:** Medium
-
-Headshot is 955KB JPG — convert to WebP with JPG fallback, target <250KB. OG image is 308KB at 2400x1260 — resize to 1200x630, target ~80KB. Consider responsive `srcset` for headshot.
 
 ### Grain Texture Performance
 **Status:** Future | **Priority:** Low
@@ -33,8 +33,3 @@ The `body::before` paper grain uses an inline SVG `feTurbulence` filter with `mi
 **Status:** Future | **Priority:** Medium
 
 Scrape Beerock portfolio from Squarespace (content, images, assets), rebuild as a static HTML/CSS site, and host on Vercel under `beerock.com`. Goal: stop paying for Squarespace.
-
-### OG Image Contrast
-**Status:** Resolved | **Priority:** Low
-
-Previously the terracotta tagline was hard to read at thumbnail size. OG image was regenerated with v4 design (Newsreader typography, brass accent rule) — contrast is improved.
