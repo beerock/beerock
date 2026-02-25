@@ -669,10 +669,14 @@ a:focus-visible {
 
 .footer-links {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px 10px;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
   font-size: 14px;
+}
+
+.footer-links .sep {
+  display: none;
 }
 
 .footer-links a {
@@ -682,10 +686,6 @@ a:focus-visible {
 
 .footer-links a:hover {
   color: var(--accent);
-}
-
-.footer-links .sep {
-  color: var(--light);
 }
 
 /* Easter egg — editor's private note */
@@ -724,6 +724,15 @@ a:focus-visible {
   font-weight: 400;
   color: var(--light);
   letter-spacing: 0.04em;
+}
+
+.footer-copyright a {
+  color: inherit;
+  transition: color 0.15s ease;
+}
+
+.footer-copyright a:hover {
+  color: var(--muted);
 }
 
 /* ========================================
@@ -840,6 +849,17 @@ a:focus-visible {
 
   .site-footer {
     padding: 48px 0;
+  }
+
+  .footer-links {
+    flex-direction: row;
+    justify-content: center;
+    gap: 4px 10px;
+  }
+
+  .footer-links .sep {
+    display: inline;
+    color: var(--light);
   }
 }
 
