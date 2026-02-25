@@ -205,6 +205,8 @@ a:focus-visible {
   animation: reveal-up 0.5s var(--ease-out) 0.2s both;
 }
 
+.mobile-break { display: block; }
+
 .header-cta {
   font-family: var(--font-body);
   font-size: 13px;
@@ -212,8 +214,9 @@ a:focus-visible {
   letter-spacing: 0.03em;
   color: var(--text);
   position: relative;
-  padding: 4px 0;
+  padding: 0;
   flex-shrink: 0;
+  margin-bottom: -2px;
   transition: color 0.15s ease;
   animation: reveal-up 0.5s var(--ease-out) 0.3s both;
 }
@@ -244,7 +247,7 @@ a:focus-visible {
    ======================================== */
 
 .hero {
-  padding: 48px 0 56px;
+  padding: 48px 0 36px;
 }
 
 .hero-headline {
@@ -288,7 +291,7 @@ a:focus-visible {
    ======================================== */
 
 .how-i-help {
-  padding: 48px 0;
+  padding: 32px 0 48px;
 }
 
 .help-cards {
@@ -800,6 +803,8 @@ a:focus-visible {
   .header-title {
     font-size: 11px;
   }
+
+  .mobile-break { display: none; }
 
   .hero {
     padding: 72px 0 80px;
