@@ -11,7 +11,7 @@ BrockBusby.com is a credibility site for Brock Busby's fractional product leader
 
 - Loads instantly (no JS framework overhead)
 - Reads in under 60 seconds
-- Single clear CTA (Book a Call via Calendly)
+- Single clear CTA (Book a Call via cal.com)
 - Feels like talking to a real person — not a template or AI-generated
 - **Aesthetic: Warm Editorial** — cool calm foundation with warm human energy on top. Authority without coldness, warmth without being soft.
 
@@ -19,10 +19,10 @@ BrockBusby.com is a credibility site for Brock Busby's fractional product leader
 
 Static HTML/CSS site with no build step or dependencies:
 
-- **index.html** — Single-page document with sections: nav, hero, client logos, "Where I Help", "Why Me" proof points, CTA, and footer
+- **index.html** — Single-page document with 11 sections: header, hero, how-I-help cards, logo bar, origin story, Bungie quote, team, Dominic quote, CTA, credentials, footer
 - **styles.css** — All styling, including CSS custom properties design system, responsive breakpoints, and component styles
-- **Calendly**: CTA buttons link to `https://calendly.com/brockbusby/30min`
-- **Google Fonts**: Source Serif 4 and Work Sans via preconnect + stylesheet link
+- **cal.com**: CTA buttons link to `https://cal.com/brockbusby`
+- **Google Fonts**: Newsreader (display serif) and DM Sans (body sans-serif) via preconnect + stylesheet link
 
 To develop, open `index.html` in a browser or use any static file server.
 
@@ -45,12 +45,13 @@ BACKLOG.md          → Feature/task backlog (not in CLAUDE.md)
 
 ## Design System (styles.css)
 
-- **Colors**: CSS variables (`--bg: #FAF9F7` warm cream, `--text: #2C2420` dark brown, `--accent: #B86B4A` terracotta, `--muted: #9A8B80` warm gray)
-- **Typography**: Source Serif 4 (serif, display/headlines), Work Sans (sans-serif, body), loaded from Google Fonts
-- **Wordmark**: "Brock" + "Busby" both Source Serif 4 weight 500 via `.wordmark-first` / `.wordmark-last`
-- **Hero**: Asymmetric — headshot overlaps into logos section on desktop (transform: translateY(40px)), disabled on tablet/mobile
-- **Footer**: Tiered hierarchy — Beerock link (opacity 0.8), copyright (opacity 0.65, smaller)
-- **OG image**: Left-aligned editorial layout (og-image.png), terracotta tagline readable but could be improved
+- **Colors**: CSS variables (`--bg: #F5F1EA` warm linen, `--bg-alt: #EBE6DC` darker linen, `--bg-dark: #181715` near-black, `--text: #1A1816` dark brown, `--accent: #9B7B4D` antique brass, `--muted: #8B847D` warm gray)
+- **Typography**: Newsreader (display serif, headlines/stats/quotes), DM Sans (body sans-serif), loaded from Google Fonts
+- **Wordmark**: "Brock Busby" in Newsreader italic 300 weight via `.wordmark`
+- **Hero**: Centered headline with brass em-dash, horizontal rule divider, body paragraph below
+- **Footer**: Beerock link + easter egg line + copyright
+- **OG image**: Left-aligned editorial layout (og-image.png) with Newsreader typography and brass accent rule
+- **Credentials section**: Stats as flex column (never side-by-side), Nike stat uses `--growth` flex layout with arrow, proof groups with editorial labels ("Industry honors", "Press"), centered on mobile
 - **Fluid sizing**: `clamp()` for responsive typography
 - **Layout**: Max-width 900px, CSS Grid for hero and proof-grid, Flexbox for nav and problem statements
 - **Breakpoints**: 1024px (desktop), 768px (tablet/mobile transition)
@@ -78,7 +79,7 @@ See `~/.claude/CLAUDE.md` for full worktree conventions (auto-setup, cleanup, mi
 - **No package.json**: This is not a Node project. No `npm install`, no build step.
 - **No JavaScript**: Adding JS breaks a core design principle. Only add if user explicitly requests it.
 - **Vercel deploys from `main`**: Anything merged to `main` goes live immediately.
-- **SVG favicon**: Can't load Google Fonts — uses Georgia fallback. Weight differences imperceptible at 32x32.
+- **SVG favicon**: Brass background (#9B7B4D) + white "B" in Newsreader/Georgia. Can't load Google Fonts in SVG — uses Georgia fallback.
 
 ## Always Do
 
@@ -106,4 +107,4 @@ python -m http.server 8000     # Alternative
 
 ---
 
-*Last Updated: February 13, 2026*
+*Last Updated: February 25, 2026*
