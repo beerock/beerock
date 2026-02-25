@@ -242,7 +242,7 @@ a:focus-visible {
    ======================================== */
 
 .hero {
-  padding: 64px 0 36px;
+  padding: 64px 0 48px;
 }
 
 .hero-headline {
@@ -286,7 +286,7 @@ a:focus-visible {
    ======================================== */
 
 .how-i-help {
-  padding: 32px 0 48px;
+  padding: 40px 0 64px;
 }
 
 .help-cards {
@@ -325,7 +325,7 @@ a:focus-visible {
    ======================================== */
 
 .logo-bar {
-  padding: 40px 0;
+  padding: 48px 0;
   background: var(--bg-alt);
 }
 
@@ -356,7 +356,7 @@ a:focus-visible {
    ======================================== */
 
 .origin-story {
-  padding: 48px 0;
+  padding: 56px 0;
 }
 
 .section-heading {
@@ -462,7 +462,7 @@ a:focus-visible {
    ======================================== */
 
 .team {
-  padding: 48px 0;
+  padding: 56px 0;
 }
 
 /* ========================================
@@ -550,7 +550,7 @@ a:focus-visible {
 
 .credentials {
   background: var(--bg-alt);
-  padding: 48px 0;
+  padding: 56px 0;
 }
 
 .credentials-inner {
