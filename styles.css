@@ -301,7 +301,7 @@ a:focus-visible {
 }
 
 .help-card:last-child {
-  border-bottom: 1px solid var(--rule);
+  border-bottom: none;
 }
 
 .help-quote {
@@ -327,8 +327,6 @@ a:focus-visible {
 .logo-bar {
   padding: 40px 0;
   background: var(--bg-alt);
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
 }
 
 .logo-row {
