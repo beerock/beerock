@@ -29,6 +29,7 @@ desktop.ini
 
 # Claude Code
 .claude/settings.local.json
+.claude.local.md
 tmpclaude*
 
 # Windows artifacts

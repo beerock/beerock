@@ -47,20 +47,12 @@ BACKLOG.md          → Feature/task backlog (not in CLAUDE.md)
 
 - **Colors**: CSS variables (`--bg: #F5F1EA` warm linen, `--bg-alt: #EBE6DC` darker linen, `--bg-dark: #181715` near-black, `--text: #1A1816` dark brown, `--accent: #9B7B4D` antique brass, `--muted: #8B847D` warm gray)
 - **Typography**: Newsreader (display serif, headlines/stats/quotes), DM Sans (body sans-serif), loaded from Google Fonts
-- **Wordmark**: "Brock Busby" in Newsreader italic 300 weight via `.wordmark`
-- **Hero**: Centered headline with brass em-dash, horizontal rule divider, body paragraph below
-- **Brass accents**: Consistent editorial rhythm — hero rule, help card border markers (::before), section heading rules (::before on `.section-heading`), pull-quote decorations, CTA button, credential stats, drop-cap quotes (::first-letter on `.help-quote`)
-- **Help cards**: Italic serif quotes with brass drop-cap `::first-letter` (1.3em), brass accent markers on top border via `::before`
-- **Logo bar**: "Select clients" label above company names, bg-alt background (no borders — bg color change handles separation)
-- **Quote sections**: Bungie quote uses brass horizontal rule (`.pull-quote::before`), Dominic quote uses decorative brass quotation mark (`.quote-divider--testimonial`)
-- **Footer**: Links stacked on mobile (Let's Talk → email → LinkedIn), horizontal row on tablet+. Beerock.com in copyright line. Easter egg + copyright below.
-- **OG image**: Left-aligned editorial layout (og-image.png), optimized for thumbnail legibility — non-italic tagline, 24px subtitle. Kept as PNG for social crawler compatibility.
-- **Headshot**: WebP (127KB) with JPG fallback via `<picture>` element. Resized to 880x880 (2x retina).
-- **Credentials section**: Stats as flex column (never side-by-side), Nike stat uses `--growth` flex layout with arrow, proof groups with editorial labels ("Industry honors", "Press"), centered on mobile
-- **Fluid sizing**: `clamp()` for responsive typography
-- **Layout**: Max-width 840px, Flexbox-based layout throughout
+- **Brass accents**: Consistent editorial rhythm throughout — preserve this pattern when adding new elements
+- **Section backgrounds alternate**: linen → bg-alt → linen → bg-alt → dark → bg-alt → linen. No borders between sections — background changes handle separation.
+- **Quote sections are visually differentiated**: Bungie quote ≠ Dominic quote. Don't make them identical.
+- **Images**: Headshot uses `<picture>` with WebP + JPG fallback. OG image is PNG (social crawlers need PNG).
+- **Layout**: Max-width 840px, Flexbox, `clamp()` for fluid typography
 - **Breakpoints**: 1024px (desktop), 768px (tablet/mobile transition)
-- **Transitions**: Consistent 0.2s ease on interactive elements
 
 ## Deployment
 
@@ -86,7 +78,6 @@ See `~/.claude/CLAUDE.md` for full worktree conventions (auto-setup, cleanup, mi
 - **Vercel deploys from `main`**: Anything merged to `main` goes live immediately.
 - **SVG favicon**: Brass background (#9B7B4D) + white "B" in Newsreader/Georgia. Can't load Google Fonts in SVG — uses Georgia fallback.
 - **OG images must be PNG**: Social crawlers (iMessage, Twitter, Facebook) don't reliably support WebP.
-- **Chrome path on this machine**: `"/c/Program Files (x86)/Google/Chrome/Application/chrome.exe"` — used for headless screenshots.
 
 ## Always Do
 
@@ -94,7 +85,7 @@ See `~/.claude/CLAUDE.md` for full worktree conventions (auto-setup, cleanup, mi
 - Test changes at desktop (1024px+), tablet (768px), and mobile (<768px)
 - Use `clamp()` for new font sizes to maintain fluid typography
 - Keep external links with `target="_blank" rel="noopener"`
-- Check continuation prompt context before asking user questions about design direction
+- Read prior conversation context before asking design direction questions — the user may have already stated preferences
 
 ## Never Do
 
@@ -112,13 +103,6 @@ npx serve .                    # Quick local server
 python -m http.server 8000     # Alternative
 ```
 
-### Image Tools
-```bash
-# WebP conversion + resize (headshot)
-npx --yes sharp-cli -i <input> -o <output> -f webp -q 88 resize 880 880
-
-# OG image screenshot (1200x630)
-"/c/Program Files (x86)/Google/Chrome/Application/chrome.exe" --headless=new "--screenshot=<absolute-path>.png" --window-size=1200,630 --disable-gpu --hide-scrollbars "file:///<absolute-path>.html"
-```
+---
 
 *Last Updated: February 25, 2026*
