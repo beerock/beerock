@@ -325,6 +325,12 @@ a:focus-visible {
   margin-bottom: 12px;
 }
 
+/* Editorial opening quote — brass drop-cap effect */
+.help-quote::first-letter {
+  font-size: 1.3em;
+  color: var(--accent);
+}
+
 .help-response {
   font-size: 15px;
   font-weight: 400;
