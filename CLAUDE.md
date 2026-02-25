@@ -77,7 +77,7 @@ See `~/.claude/CLAUDE.md` for full worktree conventions (auto-setup, cleanup, mi
 ## Critical Gotchas
 
 - **No package.json**: This is not a Node project. No `npm install`, no build step.
-- **No JavaScript**: Adding JS breaks a core design principle. Only add if user explicitly requests it.
+- **Minimal JavaScript**: Inline scroll-reveal script (IntersectionObserver, respects `prefers-reduced-motion`) is the only JS. No frameworks, no external scripts.
 - **Vercel deploys from `main`**: Anything merged to `main` goes live immediately.
 - **SVG favicon**: Brass background (#9B7B4D) + white "B" in Newsreader/Georgia. Can't load Google Fonts in SVG — uses Georgia fallback.
 
@@ -92,7 +92,7 @@ See `~/.claude/CLAUDE.md` for full worktree conventions (auto-setup, cleanup, mi
 ## Never Do
 
 - Use hardcoded color values — always use CSS variables
-- Add JavaScript unless explicitly requested (performance is a design principle)
+- Add JavaScript beyond the existing scroll-reveal script without explicit request
 - Use inline styles — all styling goes in `styles.css`
 - Add framework dependencies (React, Tailwind, etc.) — this is intentionally plain HTML/CSS
 

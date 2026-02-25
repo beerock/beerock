@@ -114,11 +114,6 @@ a:focus-visible {
   to { transform: scaleX(1); }
 }
 
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
 /* --- Scroll Reveal --- */
 [data-reveal] {
   opacity: 0;
@@ -511,7 +506,7 @@ a:focus-visible {
 .ask-body {
   font-size: 16px;
   line-height: 1.7;
-  color: rgba(242, 237, 229, 0.6);
+  color: rgba(242, 237, 229, 0.7);
   max-width: 420px;
   margin: 0 auto 36px;
   position: relative;
