@@ -21,7 +21,7 @@ Static HTML/CSS site with no build step or dependencies:
 
 - **index.html** — Single-page document with 11 sections: header, hero, how-I-help cards, logo bar, origin story, Bungie quote, team, Dominic quote, CTA, credentials, footer
 - **styles.css** — All styling, including CSS custom properties design system, responsive breakpoints, and component styles
-- **cal.com**: CTA buttons link to `https://cal.com/brockbusby`
+- **cal.com**: CTA buttons link to `https://cal.com/brockbusby` with UTM params (`utm_content` differentiates header/midpage/footer clicks)
 - **Google Fonts**: Newsreader (display serif) and DM Sans (body sans-serif) via preconnect + stylesheet link
 
 To develop, open `index.html` in a browser or use any static file server.
@@ -31,6 +31,7 @@ To develop, open `index.html` in a browser or use any static file server.
 ```
 index.html          → Single-page document (all content)
 styles.css          → All styling, design system, responsive breakpoints
+vercel.json         → Security headers (X-Frame-Options, CSP, etc.)
 images/             → Headshot, OG image (og-image.png), apple touch icon
 favicon.svg         → SVG favicon
 favicon.ico         → ICO fallback
@@ -58,6 +59,10 @@ BACKLOG.md          → Feature/task backlog (not in CLAUDE.md)
 
 Hosted on Vercel with automatic deploys from `main` branch on GitHub. No build command needed — Vercel serves static files directly.
 
+- **Analytics**: Vercel Web Analytics (script tags in `<head>`, free tier — page views only, no custom events)
+- **UTM tracking**: CTA links include UTM params; booking source visible in cal.com booking details
+- **Security headers**: Configured in `vercel.json` (X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, X-DNS-Prefetch-Control)
+
 ## Git Worktree Safety
 
 **At the start of EVERY new session**, before making any file changes:
@@ -74,10 +79,11 @@ See `~/.claude/CLAUDE.md` for full worktree conventions (auto-setup, cleanup, mi
 ## Critical Gotchas
 
 - **No package.json**: This is not a Node project. No `npm install`, no build step.
-- **Minimal JavaScript**: Inline scroll-reveal script (IntersectionObserver, respects `prefers-reduced-motion`) is the only JS. No frameworks, no external scripts.
+- **Minimal JavaScript**: Inline scroll-reveal script + Vercel Web Analytics script tags. No frameworks, no bundled scripts. Adding new JS requires explicit request.
 - **Vercel deploys from `main`**: Anything merged to `main` goes live immediately.
 - **SVG favicon**: Brass background (#9B7B4D) + white "B" in Newsreader/Georgia. Can't load Google Fonts in SVG — uses Georgia fallback.
 - **OG images must be PNG**: Social crawlers (iMessage, Twitter, Facebook) don't reliably support WebP.
+- **vercel.json**: Contains security headers. Don't remove or restructure without checking header implications.
 
 ## Always Do
 
@@ -86,6 +92,7 @@ See `~/.claude/CLAUDE.md` for full worktree conventions (auto-setup, cleanup, mi
 - Use `clamp()` for new font sizes to maintain fluid typography
 - Keep external links with `target="_blank" rel="noopener"`
 - Read prior conversation context before asking design direction questions — the user may have already stated preferences
+- Preserve UTM params on cal.com CTA links when editing — they track booking attribution
 
 ## Never Do
 
@@ -105,4 +112,4 @@ python -m http.server 8000     # Alternative
 
 ---
 
-*Last Updated: February 25, 2026*
+*Last Updated: February 26, 2026*
