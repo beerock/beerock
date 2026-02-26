@@ -17,6 +17,7 @@
   --accent-hover: #826639;
   --muted: #8B847D;
   --light: #A8A29B;
+  --white: #ffffff;
   --rule: rgba(26, 24, 22, 0.1);
   --rule-warm: rgba(139, 132, 125, 0.2);
 
@@ -65,7 +66,7 @@ body::before {
 
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--white);
 }
 
 img {
@@ -569,7 +570,7 @@ a:focus-visible {
   display: inline-block;
   padding: 16px 44px;
   background: var(--accent);
-  color: #fff;
+  color: var(--white);
   font-family: var(--font-body);
   font-size: 13px;
   font-weight: 600;
@@ -583,7 +584,7 @@ a:focus-visible {
 
 .btn-primary:hover {
   background: var(--accent-hover);
-  color: #fff;
+  color: var(--white);
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(155, 123, 77, 0.35);
 }

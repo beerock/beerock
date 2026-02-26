@@ -31,7 +31,9 @@ To develop, open `index.html` in a browser or use any static file server.
 ```
 index.html          → Single-page document (all content)
 styles.css          → All styling, design system, responsive breakpoints
-vercel.json         → Security headers (X-Frame-Options, Referrer-Policy, etc.)
+vercel.json         → Security headers + cache headers for static assets
+robots.txt          → Crawler rules, points to sitemap
+sitemap.xml         → Single-URL sitemap (update lastmod on content changes)
 images/             → Headshot, OG image (og-image.png), apple touch icon
 favicon.svg         → SVG favicon
 favicon.ico         → ICO fallback
@@ -46,7 +48,7 @@ BACKLOG.md          → Feature/task backlog (not in CLAUDE.md)
 
 ## Design System (styles.css)
 
-- **Colors**: CSS variables (`--bg: #F5F1EA` warm linen, `--bg-alt: #EBE6DC` darker linen, `--bg-dark: #181715` near-black, `--text: #1A1816` dark brown, `--accent: #9B7B4D` antique brass, `--muted: #8B847D` warm gray)
+- **Colors**: CSS variables (`--bg: #F5F1EA` warm linen, `--bg-alt: #EBE6DC` darker linen, `--bg-dark: #181715` near-black, `--text: #1A1816` dark brown, `--accent: #9B7B4D` antique brass, `--muted: #8B847D` warm gray, `--white: #ffffff` for text-on-accent/selection)
 - **Typography**: Newsreader (display serif, headlines/stats/quotes), DM Sans (body sans-serif), loaded from Google Fonts
 - **Brass accents**: Consistent editorial rhythm throughout — preserve this pattern when adding new elements
 - **Section backgrounds alternate**: linen → bg-alt → linen → bg-alt → dark → bg-alt → linen. No borders between sections — background changes handle separation.
@@ -62,6 +64,9 @@ Hosted on Vercel with automatic deploys from `main` branch on GitHub. No build c
 - **Analytics**: Vercel Web Analytics (script tags in `<head>`, free tier — page views only, no custom events)
 - **UTM tracking**: CTA links include UTM params; booking source visible in cal.com booking details
 - **Security headers**: Configured in `vercel.json` (X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, X-DNS-Prefetch-Control)
+- **Cache headers**: `vercel.json` — `styles.css` at 1hr, favicons at 1day, images at 1yr immutable
+- **SEO**: `robots.txt` + `sitemap.xml` at root, canonical URL + JSON-LD structured data in `<head>`
+- **Google Search Console**: Verified via Cloudflare DNS TXT record (domain property). Submit sitemap after content deploys.
 
 ## Git Worktree Safety
 
@@ -114,4 +119,4 @@ curl -sI https://brockbusby.com | grep -iE "(x-frame|x-content|referrer|permissi
 
 ---
 
-*Last Updated: February 26, 2026*
+*Last Updated: February 26, 2026 (post-launch infrastructure + SEO audit)*

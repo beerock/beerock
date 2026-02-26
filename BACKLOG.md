@@ -27,6 +27,11 @@ Mobile spacing improvements (content sections 48→56px, hero-to-cards gap widen
 
 Added Vercel Web Analytics (lightweight script tags, no npm/React). CTA links updated with UTM params (utm_source, utm_medium, utm_campaign, utm_content) to track header/midpage/footer click attribution in cal.com booking details. Security headers added via vercel.json (X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, X-DNS-Prefetch-Control). Cal.com brand color set to brass (#9B7B4D).
 
+### Post-Launch Infrastructure & SEO
+**Status:** Complete | **Priority:** High
+
+Cloudflare DNS review (confirmed gray cloud/DNS-only, correct for Vercel). DNSSEC enabled. Google Search Console verified via DNS TXT record. Added `robots.txt`, `sitemap.xml`, canonical URL, and JSON-LD structured data (Person + ProfessionalService schema). Cache headers added to `vercel.json` for static assets. Audit fixes: VentureBeat press link corrected (`gamesbeat.com` → `venturebeat.com`), LinkedIn URLs updated to `www.linkedin.com`, Newsreader 600 weight removed from Google Fonts URL, `--white` CSS token added, `immutable` cache removed from `styles.css` and favicons.
+
 ## Future
 
 ### Logo Bar — Real Company Logos
@@ -35,6 +40,26 @@ Added Vercel Web Analytics (lightweight script tags, no npm/React). CTA links up
 Replace the current text-only company names in the logo bar with actual logos. Companies: Nike, American Express, HBO, Bungie, Wizards of the Coast, and any others currently listed. Source official SVG/PNG logos, optimize for the linen background, size and align consistently. Consider dark/light variants for legibility on `--bg-alt`.
 
 
+
+### Scroll Reveal — IntersectionObserver Fallback
+**Status:** Future | **Priority:** Medium
+
+Sections with `data-reveal` start at `opacity: 0` via CSS. If JS is blocked (no `IntersectionObserver` or script blocked), those sections stay permanently invisible. Add a fallback that calls `classList.add('is-visible')` immediately if `IntersectionObserver` is unavailable. `prefers-reduced-motion` users are already handled correctly via CSS.
+
+### Headshot `<source>` Missing `sizes` Attribute
+**Status:** Future | **Priority:** Medium
+
+The `<picture>` element's `<source>` tag has no `sizes` attribute, so mobile browsers download the full 880x880 WebP for a ~280px display slot. Add `sizes="(min-width: 1024px) 260px, 280px"` to the `<source>` tag. Also fix `width`/`height` on the `<img>` to match the actual source dimensions (880x880 instead of 440x440).
+
+### CSS — Fluid Typography Gaps
+**Status:** Future | **Priority:** Low
+
+Two elements use hard pixel sizes instead of `clamp()`, inconsistent with the rest of the design system: (1) Testimonial quote mark pseudo-element at `font-size: 56px` (`styles.css:497`) — use `clamp(40px, 8vw, 56px)`. (2) `.wordmark` uses three hard breakpoint overrides (28px/34px/40px) instead of a single `clamp(28px, 4vw, 40px)`.
+
+### CSS — Minor Cleanup
+**Status:** Future | **Priority:** Low
+
+Small inconsistencies to address: (1) Dead rule `help-card:last-child { border-bottom: none }` — no bottom border is defined, rule is misleading. (2) `.btn-primary { transition: all }` — enumerate specific properties instead. (3) `.btn-primary:focus-visible` missing `border-radius: 4px` to match button shape.
 
 ### Grain Texture Performance
 **Status:** Future | **Priority:** Low
