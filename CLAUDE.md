@@ -108,6 +108,8 @@ See `~/.claude/CLAUDE.md` for full worktree conventions (auto-setup, cleanup, mi
 # No build step — open index.html directly or use any static server:
 npx serve .                    # Quick local server
 python -m http.server 8000     # Alternative
+# Verify Vercel security headers:
+curl -sI https://brockbusby.com | grep -iE "(x-frame|x-content|referrer|permissions)"
 ```
 
 ---
