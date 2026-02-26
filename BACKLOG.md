@@ -24,6 +24,13 @@ Mobile spacing improvements (content sections 48→56px, hero-to-cards gap widen
 
 ## Future
 
+### Logo Bar — Real Company Logos
+**Status:** Future | **Priority:** High
+
+Replace the current text-only company names in the logo bar with actual logos. Companies: Nike, American Express, HBO, Bungie, Wizards of the Coast, and any others currently listed. Source official SVG/PNG logos, optimize for the linen background, size and align consistently. Consider dark/light variants for legibility on `--bg-alt`.
+
+
+
 ### Grain Texture Performance
 **Status:** Future | **Priority:** Low
 
