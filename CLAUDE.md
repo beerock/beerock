@@ -66,7 +66,7 @@ Hosted on Vercel with automatic deploys from `main` branch on GitHub. No build c
 - **Security headers**: Configured in `vercel.json` (X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, X-DNS-Prefetch-Control)
 - **Cache headers**: `vercel.json` — `styles.css` at 1hr, favicons at 1day, images at 1yr immutable
 - **SEO**: `robots.txt` + `sitemap.xml` at root, canonical URL + JSON-LD structured data in `<head>`
-- **Google Search Console**: Verified via Cloudflare DNS TXT record (domain property). Submit sitemap after content deploys.
+- **Google Search Console**: Verified via Cloudflare DNS TXT record (domain property). Submit sitemap via full URL (`https://brockbusby.com/sitemap.xml`) — GSC requires the full URL, not just the filename.
 
 ## Git Worktree Safety
 
@@ -89,6 +89,10 @@ See `~/.claude/CLAUDE.md` for full worktree conventions (auto-setup, cleanup, mi
 - **SVG favicon**: Brass background (#9B7B4D) + white "B" in Newsreader/Georgia. Can't load Google Fonts in SVG — uses Georgia fallback.
 - **OG images must be PNG**: Social crawlers (iMessage, Twitter, Facebook) don't reliably support WebP.
 - **vercel.json**: Contains security headers. Don't remove or restructure without checking header implications.
+- **Cloudflare is DNS-only (gray cloud)**: Proxy is intentionally OFF — Vercel handles CDN, SSL, and DDoS. Enabling Cloudflare proxy breaks Vercel Analytics (IP masking) and complicates SSL. Do not suggest enabling it.
+- **`immutable` cache only for content-hashed files**: `images/*` use immutable (filenames include dates). `styles.css` and favicons use shorter TTLs — they have no cache-busting mechanism.
+- **`data-reveal` opacity: 0 is intentional**: Sections start invisible for the scroll-reveal animation. Not a bug.
+- **Press links may redirect**: Don't flag working redirects as broken. The `gamesbeat.com` press link is correct — VentureBeat content moved there post-spinoff.
 
 ## Always Do
 
