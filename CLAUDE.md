@@ -31,7 +31,7 @@ To develop, open `index.html` in a browser or use any static file server.
 ```
 index.html          → Single-page document (all content)
 styles.css          → All styling, design system, responsive breakpoints
-vercel.json         → Security headers (X-Frame-Options, CSP, etc.)
+vercel.json         → Security headers (X-Frame-Options, Referrer-Policy, etc.)
 images/             → Headshot, OG image (og-image.png), apple touch icon
 favicon.svg         → SVG favicon
 favicon.ico         → ICO fallback
