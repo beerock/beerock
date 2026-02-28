@@ -93,6 +93,7 @@ See `~/.claude/CLAUDE.md` for full worktree conventions (auto-setup, cleanup, mi
 - **`immutable` cache only for content-hashed files**: `images/*` use immutable (filenames include dates). `styles.css` and favicons use shorter TTLs — they have no cache-busting mechanism.
 - **`data-reveal` opacity: 0 is intentional**: Sections start invisible for the scroll-reveal animation. Not a bug.
 - **Press links may redirect**: Don't flag working redirects as broken. The `gamesbeat.com` press link is correct — VentureBeat content moved there post-spinoff.
+- **JSON-LD Rich Results warnings**: `telephone`, `priceRange`, and `address` are flagged as optional missing fields — all N/A for a remote fractional consultant. Ignore them.
 
 ## Always Do
 
@@ -119,6 +120,11 @@ npx serve .                    # Quick local server
 python -m http.server 8000     # Alternative
 # Verify Vercel security headers:
 curl -sI https://brockbusby.com | grep -iE "(x-frame|x-content|referrer|permissions)"
+# Validate live SEO/cache setup:
+curl -s https://brockbusby.com/robots.txt
+curl -s https://brockbusby.com/sitemap.xml
+curl -sI https://brockbusby.com/styles.css | grep -i cache-control
+curl -s https://brockbusby.com | grep -E "(canonical|ld\+json)"
 ```
 
 ---
