@@ -33,7 +33,7 @@ index.html          → Single-page document (all content)
 styles.css          → All styling, design system, responsive breakpoints
 vercel.json         → Security headers + cache headers for static assets
 robots.txt          → Crawler rules, points to sitemap
-sitemap.xml         → Single-URL sitemap (update lastmod on content changes)
+sitemap.xml         → Single-URL sitemap (update lastmod only when page *content* changes — not for SEO/metadata/code fixes)
 images/             → Headshot, OG image (og-image.png), apple touch icon
 favicon.svg         → SVG favicon
 favicon.ico         → ICO fallback
