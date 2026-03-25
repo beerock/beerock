@@ -43,6 +43,7 @@ BACKLOG.md          → Feature/task backlog (not in CLAUDE.md)
 
 ### Claude Code Customizations
 - **`/audit`**, **`/doc-sync`**, **`/ship`** — global skills in `~/.claude/skills/`
+- **`/brock-personal-brand`** — global skill for copy review. Use when writing or evaluating any site copy to verify voice authenticity (no corporate speak, no AI patterns, "beer with a friend" energy).
 - Skills are prompt templates (SKILL.md files), not callable functions
 - **PostToolUse hook**: Warns on Edit/Write when on `main` branch
 
@@ -83,6 +84,7 @@ See `~/.claude/CLAUDE.md` for full worktree conventions (auto-setup, cleanup, mi
 
 ## Critical Gotchas
 
+- **Headline = 4 metadata fields**: When the hero headline changes, sync: `<meta name="description">`, `<meta property="og:description">`, `<meta name="twitter:description">`, and the JSON-LD `description` field in `<script type="application/ld+json">`.
 - **No package.json**: This is not a Node project. No `npm install`, no build step.
 - **Minimal JavaScript**: Inline scroll-reveal script + Vercel Web Analytics script tags. No frameworks, no bundled scripts. Adding new JS requires explicit request.
 - **Vercel deploys from `main`**: Anything merged to `main` goes live immediately.
@@ -106,6 +108,7 @@ See `~/.claude/CLAUDE.md` for full worktree conventions (auto-setup, cleanup, mi
 
 ## Never Do
 
+- Write em-dashes (`&mdash;`) in body copy — they read as AI-generated. Use periods, commas, or sentence restructuring instead. (Exception: OG/Twitter title separators like `"Brock Busby &mdash; Role"` are standard convention and fine.)
 - Use hardcoded color values — always use CSS variables (exception: `rgba()` opacity variants of base colors are acceptable)
 - Add JavaScript beyond the existing scroll-reveal script without explicit request
 - Use inline styles — all styling goes in `styles.css`
@@ -129,4 +132,4 @@ curl -s https://brockbusby.com | grep -E "(canonical|ld\+json)"
 
 ---
 
-*Last Updated: February 26, 2026 (post-launch infrastructure + SEO audit)*
+*Last Updated: March 25, 2026 (copy voice pass, accessibility + performance fixes)*
