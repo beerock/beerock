@@ -84,7 +84,7 @@ See `~/.claude/CLAUDE.md` for full worktree conventions (auto-setup, cleanup, mi
 
 ## Critical Gotchas
 
-- **Headline = 4 metadata fields**: When the hero headline changes, sync: `<meta name="description">`, `<meta property="og:description">`, `<meta name="twitter:description">`, and the JSON-LD `description` field in `<script type="application/ld+json">`.
+- **Headline = 5 things to update**: When the hero headline changes, sync: `<meta name="description">`, `<meta property="og:description">`, `<meta name="twitter:description">`, the JSON-LD `description`, and **regenerate `images/og-image.png`** (it's a static PNG — social previews won't update otherwise).
 - **No package.json**: This is not a Node project. No `npm install`, no build step.
 - **Minimal JavaScript**: Inline scroll-reveal script + Vercel Web Analytics script tags. No frameworks, no bundled scripts. Adding new JS requires explicit request.
 - **Vercel deploys from `main`**: Anything merged to `main` goes live immediately.
@@ -121,6 +121,11 @@ See `~/.claude/CLAUDE.md` for full worktree conventions (auto-setup, cleanup, mi
 # No build step — open index.html directly or use any static server:
 npx serve .                    # Quick local server
 python -m http.server 8000     # Alternative
+# Regenerate OG image (template deleted after use — restore from git first):
+git show 32c8b8c:og-template.html > og-template.html
+# Edit og-template.html copy, then screenshot and delete:
+"/c/Program Files (x86)/Google/Chrome/Application/chrome.exe" --headless=new --screenshot="$(pwd)/images/og-image.png" --window-size=1200,630 "file:///$(pwd)/og-template.html"
+rm og-template.html
 # Verify Vercel security headers:
 curl -sI https://brockbusby.com | grep -iE "(x-frame|x-content|referrer|permissions)"
 # Validate live SEO/cache setup:
@@ -132,4 +137,4 @@ curl -s https://brockbusby.com | grep -E "(canonical|ld\+json)"
 
 ---
 
-*Last Updated: March 25, 2026 (copy voice pass, accessibility + performance fixes)*
+*Last Updated: March 25, 2026 (copy voice pass, accessibility + performance fixes, OG image regenerated)*
