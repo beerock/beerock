@@ -64,7 +64,7 @@ Hosted on Vercel with automatic deploys from `main` branch on GitHub. No build c
 - **Analytics**: Vercel Web Analytics (script tags in `<head>`, free tier — page views only, no custom events)
 - **UTM tracking**: CTA links include UTM params; booking source visible in cal.com booking details
 - **Security headers**: Configured in `vercel.json` (X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, X-DNS-Prefetch-Control)
-- **Cache headers**: `vercel.json` — `styles.css` at 1hr, favicons at 1day, images at 1yr immutable
+- **Cache headers**: `vercel.json` — `styles.css` at 1 week, favicons at 1day, images at 1yr immutable
 - **SEO**: `robots.txt` + `sitemap.xml` at root, canonical URL + JSON-LD structured data in `<head>`
 - **Google Search Console**: Verified via Cloudflare DNS TXT record (domain property). Submit sitemap via full URL (`https://brockbusby.com/sitemap.xml`) — GSC requires the full URL, not just the filename.
 

@@ -42,9 +42,9 @@ Replace the current text-only company names in the logo bar with actual logos. C
 
 
 ### Scroll Reveal — IntersectionObserver Fallback
-**Status:** Future | **Priority:** Medium
+**Status:** Complete | **Priority:** Medium
 
-Sections with `data-reveal` start at `opacity: 0` via CSS. If JS is blocked (no `IntersectionObserver` or script blocked), those sections stay permanently invisible. Add a fallback that calls `classList.add('is-visible')` immediately if `IntersectionObserver` is unavailable. `prefers-reduced-motion` users are already handled correctly via CSS.
+Added guard: if `IntersectionObserver` is unavailable, immediately adds `is-visible` to all `[data-reveal]` elements so sections aren't permanently hidden.
 
 ### Headshot `<source>` Missing `sizes` Attribute
 **Status:** Future | **Priority:** Medium
@@ -57,14 +57,39 @@ The `<picture>` element's `<source>` tag has no `sizes` attribute, so mobile bro
 Two elements use hard pixel sizes instead of `clamp()`, inconsistent with the rest of the design system: (1) Testimonial quote mark pseudo-element at `font-size: 56px` (`styles.css:497`) — use `clamp(40px, 8vw, 56px)`. (2) `.wordmark` uses three hard breakpoint overrides (28px/34px/40px) instead of a single `clamp(28px, 4vw, 40px)`.
 
 ### CSS — Minor Cleanup
-**Status:** Future | **Priority:** Low
+**Status:** Partial | **Priority:** Low
 
-Small inconsistencies to address: (1) Dead rule `help-card:last-child { border-bottom: none }` — no bottom border is defined, rule is misleading. (2) `.btn-primary { transition: all }` — enumerate specific properties instead. (3) `.btn-primary:focus-visible` missing `border-radius: 4px` to match button shape.
+(1) Dead rule `help-card:last-child { border-bottom: none }` — removed. (2) `.btn-primary { transition: all }` — scoped to specific properties. (3) `.btn-primary:focus-visible` missing `border-radius: 4px` to match button shape — still to do.
 
 ### Grain Texture Performance
 **Status:** Future | **Priority:** Low
 
 The `body::before` paper grain uses an inline SVG `feTurbulence` filter with `mix-blend-mode: multiply`. Computationally expensive on mobile for a barely-visible effect (0.03 opacity). Consider replacing with a static noise PNG or removing.
+
+### Google Fonts — Non-Blocking Load
+**Status:** Future | **Priority:** Medium
+
+Google Fonts CSS is loaded synchronously, causing FOUT (flash of unstyled text) on first visit. Fix: use `media="print" onload="this.media='all'"` pattern or self-host fonts via Vercel CDN. Self-hosting eliminates the external request entirely and works well with Vercel's CDN + immutable cache.
+
+### Accessibility — Help Card Blockquote Semantics
+**Status:** Future | **Priority:** Medium
+
+`.help-quote` elements use `<blockquote>` but the content is fictional customer voice, not external quotations. Semantically should be `<p class="help-quote">` or `<q>`. Requires verifying CSS selectors are class-based (not element-based) before changing HTML element.
+
+### Accessibility — Keyboard & Screen Reader Improvements
+**Status:** Future | **Priority:** Low
+
+Batch of minor a11y fixes: (1) `aria-label="... - opens in new tab"` on the three CTA links with `target="_blank"`. (2) `aria-hidden="true"` on footer separator `<span class="sep">` dots. (3) Wrap logo bar company names in `<ul>/<li>` with `aria-label="Clients I've worked with"`. (4) `<cite>` element used for person attribution — spec says it should be for work titles, not names. (5) `<article>` on help cards is semantically incorrect for tightly-coupled pitch content — use `<div>`.
+
+### JPG Fallback — Resize to 560px
+**Status:** Future | **Priority:** Low
+
+The headshot JPG fallback (`brock-busby-headshot-march-2025.jpg`) is 978KB at 880x880px but displays at max 280px. Regenerate at 560px width (~100-150KB). WebP primary is fine at 127KB.
+
+### Security — Content-Security-Policy Header
+**Status:** Future | **Priority:** Low
+
+No CSP header is set in `vercel.json`. A baseline CSP would restrict font/script loading to known origins. Requires careful configuration to not break Google Fonts (`fonts.googleapis.com`, `fonts.gstatic.com`), Vercel Analytics (`/_vercel/insights`), and cal.com links. The inline scroll-reveal script requires `'unsafe-inline'` or nonce.
 
 ### Squarespace Rebuild
 **Status:** Future | **Priority:** Medium
