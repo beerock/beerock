@@ -53,6 +53,7 @@ BACKLOG.md          → Feature/task backlog (not in CLAUDE.md)
 - **Typography**: Newsreader (display serif, headlines/stats/quotes), DM Sans (body sans-serif), loaded from Google Fonts
 - **Brass accents**: Consistent editorial rhythm throughout — preserve this pattern when adding new elements
 - **Section backgrounds alternate**: linen → bg-alt → linen → bg-alt → dark → bg-alt → linen. No borders between sections — background changes handle separation.
+- **Narrative section rhythm**: Heading + one dense paragraph (3-5 sentences). Origin story, team, and hero all follow this pattern. Don't split into multiple short paragraphs — it breaks visual consistency.
 - **Quote sections are visually differentiated**: Bungie quote ≠ Dominic quote. Don't make them identical.
 - **Images**: Headshot uses `<picture>` with WebP + JPG fallback. OG image is PNG (social crawlers need PNG).
 - **Layout**: Max-width 840px, Flexbox, `clamp()` for fluid typography
@@ -137,4 +138,4 @@ curl -s https://brockbusby.com | grep -E "(canonical|ld\+json)"
 
 ---
 
-*Last Updated: March 25, 2026 (copy voice pass, accessibility + performance fixes, OG image regenerated)*
+*Last Updated: March 26, 2026 (added industry sweet spot copy to team section)*
