@@ -89,7 +89,7 @@ The headshot JPG fallback (`brock-busby-headshot-march-2025.jpg`) is 978KB at 88
 ### Security — Content-Security-Policy Header
 **Status:** Future | **Priority:** Low
 
-No CSP header is set in `vercel.json`. A baseline CSP would restrict font/script loading to known origins. Requires careful configuration to not break Google Fonts (`fonts.googleapis.com`, `fonts.gstatic.com`), Vercel Analytics (`/_vercel/insights`), and cal.com links. The inline scroll-reveal script requires `'unsafe-inline'` or nonce.
+No CSP header is set in `vercel.json`. A baseline CSP would restrict font/script loading to known origins. Requires careful configuration to not break Google Fonts (`fonts.googleapis.com`, `fonts.gstatic.com`), Cloudflare Web Analytics (`static.cloudflareinsights.com` + `cloudflareinsights.com`), and cal.com links. The inline scroll-reveal script requires `'unsafe-inline'` or nonce.
 
 ### Squarespace Rebuild
 **Status:** Future | **Priority:** Medium
