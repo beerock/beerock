@@ -63,7 +63,7 @@ BACKLOG.md          → Feature/task backlog (not in CLAUDE.md)
 
 Hosted on Vercel with automatic deploys from `main` branch on GitHub. No build command needed — Vercel serves static files directly.
 
-- **Analytics**: Cloudflare Web Analytics via beacon script in `<head>` (works with Cloudflare DNS-only mode — no proxy required). Shared dashboard with beerock.com once that site migrates off Squarespace. Beacon token is client-side and safe to commit.
+- **Analytics**: Vercel Web Analytics (script tags in `<head>`, free tier — 50k events/month and 30 days retention, shared across all projects in the workspace). Served from the site's own origin (`/_vercel/insights/script.js`) so it's first-party and less likely to be blocked by privacy browsers than a third-party beacon.
 - **UTM tracking**: CTA links include UTM params; booking source visible in cal.com booking details
 - **Security headers**: Configured in `vercel.json` (X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, X-DNS-Prefetch-Control)
 - **Cache headers**: `vercel.json` — `styles.css` at 1 week, favicons at 1day, images at 1yr immutable
@@ -87,12 +87,12 @@ See `~/.claude/CLAUDE.md` for full worktree conventions (auto-setup, cleanup, mi
 
 - **Headline = 5 things to update**: When the hero headline changes, sync: `<meta name="description">`, `<meta property="og:description">`, `<meta name="twitter:description">`, the JSON-LD `description`, and **regenerate `images/og-image.png`** (it's a static PNG — social previews won't update otherwise).
 - **No package.json**: This is not a Node project. No `npm install`, no build step.
-- **Minimal JavaScript**: Inline scroll-reveal script + Cloudflare Web Analytics beacon. No frameworks, no bundled scripts. Adding new JS requires explicit request.
+- **Minimal JavaScript**: Inline scroll-reveal script + Vercel Web Analytics script tags. No frameworks, no bundled scripts. Adding new JS requires explicit request.
 - **Vercel deploys from `main`**: Anything merged to `main` goes live immediately.
 - **SVG favicon**: Brass background (#9B7B4D) + white "B" in Newsreader/Georgia. Can't load Google Fonts in SVG — uses Georgia fallback.
 - **OG images must be PNG**: Social crawlers (iMessage, Twitter, Facebook) don't reliably support WebP.
 - **vercel.json**: Contains security headers. Don't remove or restructure without checking header implications.
-- **Cloudflare is DNS-only (gray cloud)**: Proxy is intentionally OFF — Vercel handles CDN, SSL, and DDoS. Enabling Cloudflare proxy complicates SSL handoff with Vercel. Do not suggest enabling it. (Cloudflare Web Analytics works fine in DNS-only mode via the beacon script — no proxy required.)
+- **Cloudflare is DNS-only (gray cloud)**: Proxy is intentionally OFF — Vercel handles CDN, SSL, and DDoS. Enabling Cloudflare proxy breaks Vercel Analytics (IP masking) and complicates SSL. Do not suggest enabling it.
 - **`immutable` cache only for content-hashed files**: `images/*` use immutable (filenames include dates). `styles.css` and favicons use shorter TTLs — they have no cache-busting mechanism.
 - **`data-reveal` opacity: 0 is intentional**: Sections start invisible for the scroll-reveal animation. Not a bug.
 - **Press links may redirect**: Don't flag working redirects as broken. The `gamesbeat.com` press link is correct — VentureBeat content moved there post-spinoff.
@@ -138,4 +138,4 @@ curl -s https://brockbusby.com | grep -E "(canonical|ld\+json)"
 
 ---
 
-*Last Updated: April 10, 2026 (migrated from Vercel Web Analytics to Cloudflare Web Analytics)*
+*Last Updated: April 10, 2026 (reverted from Cloudflare Web Analytics back to Vercel Web Analytics — Vercel free tier supports multi-project use at 50k events/month, and first-party loading captures more data from privacy-aware visitors)*
