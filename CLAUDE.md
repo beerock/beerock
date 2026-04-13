@@ -63,6 +63,8 @@ BACKLOG.md          → Feature/task backlog (not in CLAUDE.md)
 
 Hosted on Vercel with automatic deploys from `main` branch on GitHub. No build command needed — Vercel serves static files directly.
 
+- **Vercel domains**: apex `brockbusby.com` = Production, `www.brockbusby.com` = 308 permanent redirect to apex. Matches the canonical `<link>` and consolidates SEO/analytics on one hostname. Don't promote www to production.
+- **`fractional.vercel.app`**: Auto-generated per project; not assigned as a domain and doesn't need to be. Preview deployments still get their own `*.vercel.app` URLs.
 - **Analytics**: Vercel Web Analytics (script tags in `<head>`, free tier — 50k events/month and 30 days retention, shared across all projects in the workspace). Served from the site's own origin (`/_vercel/insights/script.js`) so it's first-party and less likely to be blocked by privacy browsers than a third-party beacon.
 - **UTM tracking**: CTA links include UTM params; booking source visible in cal.com booking details
 - **Security headers**: Configured in `vercel.json` (X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, X-DNS-Prefetch-Control)
