@@ -32,19 +32,23 @@ Added Vercel Web Analytics (lightweight script tags, no npm/React). CTA links up
 
 Cloudflare DNS review (confirmed gray cloud/DNS-only, correct for Vercel). DNSSEC enabled. Google Search Console verified via DNS TXT record. Added `robots.txt`, `sitemap.xml`, canonical URL, and JSON-LD structured data (Person + ProfessionalService schema). Cache headers added to `vercel.json` for static assets. Audit fixes: VentureBeat press link corrected (`gamesbeat.com` → `venturebeat.com`), LinkedIn URLs updated to `www.linkedin.com`, Newsreader 600 weight removed from Google Fonts URL, `--white` CSS token added, `immutable` cache removed from `styles.css` and favicons.
 
+### Squarespace Rebuild
+**Status:** Completed | **Priority:** Medium
+
+Scrape Beerock portfolio from Squarespace (content, images, assets), rebuild as a static HTML/CSS site, and host on Vercel under `beerock.com`. Goal: stop paying for Squarespace.
+
+### Scroll Reveal — IntersectionObserver Fallback
+**Status:** Complete | **Priority:** Medium
+
+Added guard: if `IntersectionObserver` is unavailable, immediately adds `is-visible` to all `[data-reveal]` elements so sections aren't permanently hidden.
+
+
 ## Future
 
 ### Logo Bar — Real Company Logos
 **Status:** Future | **Priority:** High
 
 Replace the current text-only company names in the logo bar with actual logos. Companies: Nike, American Express, HBO, Bungie, Wizards of the Coast, and any others currently listed. Source official SVG/PNG logos, optimize for the linen background, size and align consistently. Consider dark/light variants for legibility on `--bg-alt`.
-
-
-
-### Scroll Reveal — IntersectionObserver Fallback
-**Status:** Complete | **Priority:** Medium
-
-Added guard: if `IntersectionObserver` is unavailable, immediately adds `is-visible` to all `[data-reveal]` elements so sections aren't permanently hidden.
 
 ### Headshot `<source>` Missing `sizes` Attribute
 **Status:** Future | **Priority:** Medium
@@ -90,8 +94,3 @@ The headshot JPG fallback (`brock-busby-headshot-march-2025.jpg`) is 978KB at 88
 **Status:** Future | **Priority:** Low
 
 No CSP header is set in `vercel.json`. A baseline CSP would restrict font/script loading to known origins. Requires careful configuration to not break Google Fonts (`fonts.googleapis.com`, `fonts.gstatic.com`), Vercel Analytics (`/_vercel/insights`), and cal.com links. The inline scroll-reveal script requires `'unsafe-inline'` or nonce.
-
-### Squarespace Rebuild
-**Status:** Future | **Priority:** Medium
-
-Scrape Beerock portfolio from Squarespace (content, images, assets), rebuild as a static HTML/CSS site, and host on Vercel under `beerock.com`. Goal: stop paying for Squarespace.
